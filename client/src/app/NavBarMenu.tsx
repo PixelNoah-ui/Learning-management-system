@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { MenuIcon } from "lucide-react";
+import Link from "next/link";
+
+export default function NavBarMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleClose = () => setIsOpen(false);
+
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetTrigger>
+        <MenuIcon />
+      </SheetTrigger>
+      <SheetContent className="w-[400px] sm:w-[450px]">
+        <SheetHeader className="border-b">
+          <SheetTitle className="text-2xl font-medium">
+            Pixel<span className="text-primary">Noah</span>
+          </SheetTitle>
+        </SheetHeader>
+        <div className="flex flex-col items-start space-y-9">
+          <ul className="flex items-start w-full flex-col space-y-6">
+            <Link href="/" className="w-full" onClick={handleClose}>
+              <li className="hover:bg-border px-6 py-3 transition w-full">
+                Home
+              </li>
+            </Link>
+            <Link
+              href="/mycourse/12345"
+              className="w-full"
+              onClick={handleClose}
+            >
+              <li className="hover:bg-border px-6 py-3 transition w-full">
+                My course
+              </li>
+            </Link>
+            <Link href="/about" className="w-full" onClick={handleClose}>
+              <li className="hover:bg-border px-6 py-3 transition w-full">
+                About Us
+              </li>
+            </Link>
+            <Link href="/contact" className="w-full" onClick={handleClose}>
+              <li className="hover:bg-border w-full px-6 py-3 transition ">
+                Contact Us
+              </li>
+            </Link>
+          </ul>
+          <div className="px-6 py-3">
+            <Button
+              asChild
+              className="px-4 rounded-full bg-primary text-background"
+            >
+              <Link href="/signup">Signup</Link>
+            </Button>
+          </div>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
