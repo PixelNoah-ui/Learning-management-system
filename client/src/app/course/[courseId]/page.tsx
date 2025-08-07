@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import CourseCard from "@/components/ui/CourseCard";
+import CourseCard from "@/components/CourseCard";
 import { BookOpenCheck, TimerIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
