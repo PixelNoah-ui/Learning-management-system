@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function CourseCard() {
   return (
     <>
-      <Link href="/course" className="border  space-y-3 text-center">
+      <Link href="/course" className="border   space-y-3 text-center">
         <div className="relative  w-full h-48">
           <Image
             src="/bg.avif"

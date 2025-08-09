@@ -44,6 +44,11 @@ export default function NavBarMenu() {
                 My course
               </li>
             </Link>
+            <Link href="/admin" className="w-full" onClick={handleClose}>
+              <li className="hover:bg-border px-6 py-3 transition w-full">
+                Admin-dashboard
+              </li>
+            </Link>
             <Link href="/about" className="w-full" onClick={handleClose}>
               <li className="hover:bg-border px-6 py-3 transition w-full">
                 About Us

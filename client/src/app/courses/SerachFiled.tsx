@@ -24,8 +24,8 @@ export default function SearchFields({
 
   const [optimisticFilter, setOptimisticFilter] = useOptimistic({
     collections: searchParams.getAll("collections"),
-    price_Min: searchParams.get("price_min") || "",
-    price_Max: searchParams.get("price_max") || "",
+    price_min: searchParams.get("price_min") || "",
+    price_max: searchParams.get("price_max") || "",
     sort: searchParams.get("sort") || "",
   });
 
@@ -53,7 +53,7 @@ export default function SearchFields({
 
   return (
     <div className="max-w-[1580px] mx-auto px-10 py-12 flex flex-col lg:flex-row gap-6 lg:gap-8">
-      <aside className="basis-1/5 space-y-4 sticky top-20">
+      <aside className="basis-1/5 space-y-4 lg:sticky  top-20">
         <h1>Collection</h1>
         <div className="space-y-3">
           <CollectionFilter
@@ -64,19 +64,19 @@ export default function SearchFields({
             selectedCollection={optimisticFilter.collections}
           />
           <PriceFilter
-            priceMax={optimisticFilter.price_Max}
-            priceMin={optimisticFilter.price_Min}
+            priceMax={optimisticFilter.price_max}
+            priceMin={optimisticFilter.price_min}
             updatePrice={(price_Min, price_Max) =>
               updateFilter({
-                price_Max,
-                price_Min,
+                price_max: price_Max,
+                price_min: price_Min,
               })
             }
           />
         </div>
       </aside>
       <div className="flex w-full flex-col gap-12">
-        <div className="flex justify-end">
+        <div className="flex justify-center md:justify-end">
           <SelectFilter
             sort={optimisticFilter.sort}
             updateSort={(sort) => updateFilter({ sort })}

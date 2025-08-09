@@ -30,6 +30,12 @@ export default function NavBar() {
               </Link>
             </li>
             <li className="relative group">
+              <Link href="/admin">
+                Admin-dashboard
+                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+              </Link>
+            </li>
+            <li className="relative group">
               <Link href="/about">
                 About Us{" "}
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
