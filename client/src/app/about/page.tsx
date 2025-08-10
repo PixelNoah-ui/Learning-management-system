@@ -5,14 +5,14 @@ import Image from "next/image";
 export default function About() {
   return (
     <div className="w-full">
-      <div className="relative h-[50vh] flex items-center justify-center">
+      <div className="relative h-[60vh] flex items-center justify-center">
         <Image
-          src="/bg.avif"
+          src="/about1.avif"
           alt="About Banner"
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 text-center text-white px-4">
           <h1 className="text-4xl md:text-5xl font-bold">
             About PixelNoah LMS

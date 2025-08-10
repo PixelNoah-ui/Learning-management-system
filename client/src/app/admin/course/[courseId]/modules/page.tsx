@@ -268,7 +268,7 @@ function ModuleLessonCreator() {
           onClick={handleSubmitModule}
           className="rounded-none px-15 text-background font-medium text-xl cursor-pointer"
         >
-          Finish
+          Publish
         </Button>
       </div>
     </form>

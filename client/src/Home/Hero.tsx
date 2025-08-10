@@ -1,19 +1,39 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowRightIcon, GraduationCap } from "lucide-react";
-import Image from "next/image";
+import {
+  ArrowRightIcon,
+  BookOpen,
+  BookOpenText,
+  GraduationCap,
+  Library,
+} from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function Hero() {
+  const HomeCardContent = [
+    {
+      title: "BEST INDUSTRY LEADERS",
+      icon: <GraduationCap size={50} className="text-primary" />,
+    },
+    {
+      title: "LEARN COURSES ONLINE",
+      icon: <BookOpenText size={50} className="text-primary" />,
+    },
+    {
+      title: "BOOK LIBRARY & STORE",
+      icon: <Library size={50} className="text-primary" />,
+    },
+  ];
+
   return (
     <section
       className="relative  py-16 h-fit bg-cover bg-center"
-      style={{ backgroundImage: "url('/bg.avif')" }}
+      style={{ backgroundImage: "url('/home.avif')" }}
       aria-label="Hero Section"
     >
-      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/10" aria-hidden="true" />
 
       <motion.div className="relative items-center md:items-start z-10 max-w-7xl mx-auto h-full flex flex-col  justify-center space-y-4 px-6">
         <motion.div
@@ -48,21 +68,19 @@ export default function Hero() {
           transition={{ delay: 0.3 }}
           className="flex gap-8  justify-center md:sm:justify-start  flex-wrap mt-12"
         >
-          {Array.from({ length: 3 }).map((_, i) => (
+          {HomeCardContent.map((content, index) => (
             <motion.ul
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 + i * 0.2, ease: "easeOut" }}
-              key={i}
+              transition={{ delay: 0.6 + index * 0.2, ease: "easeOut" }}
+              key={index}
               className="bg-black/60 py-4  px-6 md:py-8 text-white"
             >
               <li className="flex gap-3">
-                <div>
-                  <GraduationCap size={50} className="text-primary" />
-                </div>
+                <div>{content.icon}</div>
                 <div className="flex flex-col gap-4 items-start">
                   <h1 className="uppercase md:text-xl font-medium">
-                    Best Industry Leader
+                    {content.title}
                   </h1>
                   <span className="flex items-center cursor-pointer text-primary gap-1 text-xs md:text-base hover:gap-2 transition-all transform">
                     READ MORE <ArrowRightIcon />

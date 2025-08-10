@@ -24,8 +24,10 @@ export default function NavBarMenu() {
       </SheetTrigger>
       <SheetContent className="w-[400px] sm:w-[450px]">
         <SheetHeader className="border-b">
-          <SheetTitle className="text-2xl font-medium">
-            Pixel<span className="text-primary">Noah</span>
+          <SheetTitle className="text-2xl font-medium" asChild>
+            <Link href="/" onClick={handleClose}>
+              Pixel<span className="text-primary">Noah</span>
+            </Link>
           </SheetTitle>
         </SheetHeader>
         <div className="flex flex-col items-start space-y-9">
