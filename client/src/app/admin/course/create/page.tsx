@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function CreateCourse() {
   return (
@@ -58,6 +59,7 @@ type FormData = {
 };
 
 function CreateCourseForm() {
+  const router = useRouter();
   const {
     register,
     control,
@@ -88,6 +90,7 @@ function CreateCourseForm() {
 
   function onSubmit(data: FormData) {
     console.log(data);
+    router.push("/admin/course/25325/modules");
   }
 
   return (
@@ -238,7 +241,7 @@ function CreateCourseForm() {
       <div className="flex justify-end">
         <Button
           type="submit"
-          className="rounded-none font-medium md:w-auto"
+          className="rounded-none cursor-pointer font-medium md:w-auto"
           disabled={Object.keys(errors).length > 0}
         >
           Continue to Modules

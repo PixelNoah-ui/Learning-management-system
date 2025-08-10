@@ -19,7 +19,7 @@ export default function NavBarMenu() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger>
+      <SheetTrigger className="cursor-pointer">
         <MenuIcon />
       </SheetTrigger>
       <SheetContent className="w-[400px] sm:w-[450px]">

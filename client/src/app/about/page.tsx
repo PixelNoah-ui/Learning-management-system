@@ -51,12 +51,7 @@ export default function About() {
 
         <section className="flex flex-col md:flex-row gap-8 items-center">
           <div className="relative w-60 h-60 rounded-full overflow-hidden border-4 border-primary shadow-md">
-            <Image
-              src="/owner.jpg" // Replace with your actual image path
-              alt="Owner"
-              fill
-              className="object-cover"
-            />
+            <Image src="/admin.jpg" alt="Owner" fill className="object-cover" />
           </div>
           <div className="text-center md:text-left">
             <h2 className="text-2xl font-bold text-gray-800">

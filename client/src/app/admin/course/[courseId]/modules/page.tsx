@@ -2,9 +2,8 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Trash } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 export default function page() {
@@ -67,8 +66,59 @@ function ModuleLessonCreator() {
     lessons: [{ title: "", timestamp: "", lessonUrl: "" }],
   });
 
-  function onSubmit(data: Module) {
-    console.log(data);
+  function handleModuleChange(filed: keyof Module, value: string) {
+    setModuleForm((prev) => ({ ...prev, [filed]: value }));
+  }
+
+  function handleLessonChange(
+    field: keyof lessons,
+    index: number,
+    value: string
+  ) {
+    setModuleForm((prev) => {
+      const updatedLessons = [...prev.lessons];
+      updatedLessons[index] = {
+        ...updatedLessons[index],
+        [field]: value,
+      };
+      return { ...prev, lessons: updatedLessons };
+    });
+  }
+
+  function handleAddLesson() {
+    setModuleForm((prev) => ({
+      ...prev,
+      lessons: [...prev.lessons, { title: "", timestamp: "", lessonUrl: "" }],
+    }));
+  }
+
+  function removeLesson(i: number) {
+    setModuleForm((prev) => ({
+      ...prev,
+      lessons: prev.lessons.filter((_, index) => index !== i),
+    }));
+  }
+
+  function handleAddModules() {
+    setModule((prev) => [...prev, moduleForm]);
+    setModuleForm({
+      sectionTitle: "",
+      videoUrl: "",
+      lessons: [{ title: "", timestamp: "", lessonUrl: "" }],
+    });
+  }
+
+  function onSubmit() {
+    console.log(module);
+  }
+
+  function handleSubmitModule() {
+    setModule((prev) => [...prev, moduleForm]);
+    setModuleForm({
+      sectionTitle: "",
+      videoUrl: "",
+      lessons: [{ title: "", timestamp: "", lessonUrl: "" }],
+    });
   }
   return (
     <form
@@ -82,8 +132,11 @@ function ModuleLessonCreator() {
             type="text"
             placeholder="eg. Module 1: CSS Basics Overview"
             className="rounded-none"
+            value={moduleForm.sectionTitle}
             {...register("sectionTitle", {
               required: "Thia field is required",
+              onChange: (e) =>
+                handleModuleChange("sectionTitle", e.target.value),
             })}
           />
           {errors.sectionTitle && (
@@ -97,9 +150,11 @@ function ModuleLessonCreator() {
           <Input
             type="text"
             placeholder="e.g. https://youtu.be/video-id"
+            value={moduleForm.videoUrl}
             className="rounded-none"
             {...register("videoUrl", {
               required: "Video URL is required",
+              onChange: (e) => handleModuleChange("videoUrl", e.target.value),
               pattern: {
                 value: /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/,
                 message: "Enter a valid YouTube URL",
@@ -117,9 +172,9 @@ function ModuleLessonCreator() {
         {moduleForm.lessons.map((lesson, i) => (
           <div
             key={i}
-            className="flex  gap-3 flex-col md:grid md:grid-cols-2 lg:grid-cols-3 "
+            className="flex flex-col md:flex-row gap-2 md:items-center"
           >
-            <div className="space-y-2 basis-1/3">
+            <div className="space-y-2 flex-1">
               <Label>Title</Label>
               <Input
                 type="text"
@@ -128,6 +183,8 @@ function ModuleLessonCreator() {
                 className="rounded-none"
                 {...register(`lessons.${i}.title`, {
                   required: "This field is required",
+                  onChange: (e) =>
+                    handleLessonChange("title", i, e.target.value),
                 })}
               />
               {errors.lessons?.[i]?.title && (
@@ -136,7 +193,7 @@ function ModuleLessonCreator() {
                 </p>
               )}
             </div>
-            <div className="space-y-2 basis-1/3">
+            <div className="space-y-2 flex-1">
               <Label>TimeStamp</Label>
               <Input
                 type="text"
@@ -144,7 +201,9 @@ function ModuleLessonCreator() {
                 value={lesson.timestamp}
                 className="rounded-none"
                 {...register(`lessons.${i}.timestamp`, {
-                  required: "This filed is required",
+                  required: "This field is required",
+                  onChange: (e) =>
+                    handleLessonChange("timestamp", i, e.target.value),
                 })}
               />
               {errors.lessons?.[i]?.timestamp && (
@@ -153,15 +212,16 @@ function ModuleLessonCreator() {
                 </p>
               )}
             </div>
-            <div className="space-y-2 basis-1/3">
+            <div className="space-y-2 flex-1">
               <Label>Lesson Url</Label>
               <Input
-                type="text"
                 placeholder="eg. https://youtu.be/G3e-cpL7ofc?start=1062&end=2679"
                 value={lesson.lessonUrl}
                 className="rounded-none"
                 {...register(`lessons.${i}.lessonUrl`, {
                   required: "Lesson URL is required",
+                  onChange: (e) =>
+                    handleLessonChange("lessonUrl", i, e.target.value),
                   pattern: {
                     value:
                       /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/,
@@ -175,38 +235,37 @@ function ModuleLessonCreator() {
                 </p>
               )}
             </div>
+            <div className="flex items-center justify-center w-10 md:mt-3.5">
+              <Trash
+                className="text-destructive cursor-pointer"
+                onClick={() => removeLesson(i)}
+              />
+            </div>
+            <div className="h-[2px] bg-border" />
           </div>
         ))}
-        {moduleForm.lessons.length > 1 && (
-          <>
-            <div className="flex justify-end">
-              <Button
-                type="button"
-                variant="destructive"
-                className="cursor-pointer bg-destructive text-background"
-              >
-                Remove
-              </Button>
-            </div>
-            <div className="h-[2px] bg-border" />{" "}
-          </>
-        )}
       </div>
       <div className="flex gap-2.5">
         <Button
           type="button"
           variant="outline"
           className="cursor-pointer rounded-none"
+          onClick={handleAddLesson}
         >
           <Plus /> Add Lesson
         </Button>
-        <Button type="button" className="cursor-pointer rounded-none">
+        <Button
+          type="button"
+          className="cursor-pointer rounded-none"
+          onClick={handleAddModules}
+        >
           <Plus /> Add Module
         </Button>
       </div>
       <div className="flex justify-end">
         <Button
           type="submit"
+          onClick={handleSubmitModule}
           className="rounded-none px-15 text-background font-medium text-xl cursor-pointer"
         >
           Finish
@@ -215,73 +274,3 @@ function ModuleLessonCreator() {
     </form>
   );
 }
-
-//   // type Lesson = {
-//   title: string;
-//   timestamp: string;
-//   lessonUrl: string;
-// };
-
-// type Module = {
-//   sectionTitle: string;
-//   startTime: string;
-//   endTime: string;
-//   videoUrl: string;
-//   lessons: Lesson[];
-// };
-// function ModuleLessonCreator() {
-//   const [modules, setModules] = useState<Module[]>([]);
-//   const [moduleForm, setModuleForm] = useState<Module>({
-//     sectionTitle: "",
-//     startTime: "",
-//     endTime: "",
-//     videoUrl: "",
-//     lessons: [{ title: "", timestamp: "", lessonUrl: "" }],
-//   });
-
-//   // Handle field changes
-//   const handleModuleChange = (field: keyof Module, value: string) => {
-//     setModuleForm((prev) => ({ ...prev, [field]: value }));
-//   };
-
-//   const handleLessonChange = (
-//     index: number,
-//     field: keyof Lesson,
-//     value: string
-//   ) => {
-//     setModuleForm((prev) => {
-//       const newLessons = [...prev.lessons];
-//       newLessons[index][field] = value;
-//       return { ...prev, lessons: newLessons };
-//     });
-//   };
-
-//   const addLessonField = () => {
-//     setModuleForm((prev) => ({
-//       ...prev,
-//       lessons: [...prev.lessons, { title: "", timestamp: "", lessonUrl: "" }],
-//     }));
-//   };
-
-//   const removeLessonField = (index: number) => {
-//     setModuleForm((prev) => ({
-//       ...prev,
-//       lessons: prev.lessons.filter((_, i) => i !== index),
-//     }));
-//   };
-
-//   const addModule = () => {
-//     setModules((prev) => [...prev, moduleForm]);
-//     setModuleForm({
-//       sectionTitle: "",
-//       startTime: "",
-//       endTime: "",
-//       videoUrl: "",
-//       lessons: [{ title: "", timestamp: "", lessonUrl: "" }],
-//     });
-//   };
-
-//   const finish = () => {
-//     console.log("Final Data:", modules);
-//     // send `modules` to backend
-//   // };

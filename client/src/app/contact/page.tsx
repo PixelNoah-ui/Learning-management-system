@@ -3,10 +3,10 @@ import { PhoneIcon, MailIcon, MapPinIcon } from "lucide-react";
 
 export default function ContactPage() {
   return (
-    <section className="min-h-screen flex flex-col md:flex-row items-center justify-center px-6 py-12 bg-background text-foreground">
+    <section className="h-[70vh] flex flex-col md:flex-row items-center justify-center px-6 py-12 bg-background text-foreground">
       <div className="w-full md:w-1/2 mb-10 md:mb-0 flex justify-center">
         <Image
-          src="/contact-illustration.svg" // 👉 Replace with your actual image
+          src="/admin.jpg"
           alt="Contact Us"
           width={400}
           height={400}
