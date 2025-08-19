@@ -2,7 +2,7 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useFieldArray, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import {
   Select,
   SelectContent,
@@ -13,6 +13,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { File, Plus } from "lucide-react";
 
 export default function CreateCourse() {
   return (
@@ -51,11 +52,17 @@ export default function CreateCourse() {
 
 type FormData = {
   title: string;
-  descriptions: string;
+  description: string;
   slug: string;
+  category: string;
   level: string;
   videoUrl: string;
-  outComes: string[];
+  whatYouWillLearn: string[];
+  isPopular?: "true" | "false";
+  language?: string;
+  coverImage?: FileList;
+  price?: number;
+  requirements?: string[];
 };
 
 function CreateCourseForm() {
@@ -64,29 +71,25 @@ function CreateCourseForm() {
     register,
     control,
     handleSubmit,
-    setValue,
+    formState: { errors, isSubmitting, isValid },
     watch,
-
-    formState: { errors },
   } = useForm<FormData>({
-    defaultValues: {
-      outComes: [
-        "Understand and apply semantic HTML tags",
-        "Style pages using CSS fundamentals and advanced layout techniques",
-        "Use Chrome DevTools and manage layout with box model concepts",
-        "Implement flexbox and grid for responsive design",
-        "Complete a full website project from scratch",
-      ],
-      level: "Beginner",
-    },
+    mode: "onChange",
   });
 
   const { fields, append, remove } = useFieldArray<FormData>({
     control,
-    name: "outComes",
+    name: "whatYouWillLearn",
   });
 
-  const levelValue = watch("level"); // Watch the level field value
+  const {
+    fields: requirementFields,
+    append: appendRequirement,
+    remove: removeRequirement,
+  } = useFieldArray<FormData>({
+    control,
+    name: "requirements",
+  });
 
   function onSubmit(data: FormData) {
     console.log(data);
@@ -125,14 +128,160 @@ function CreateCourseForm() {
           <p className="text-sm text-destructive">{errors.slug.message}</p>
         )}
       </div>
-
+      <div className="flex items-center w-full  flex-col md:flex-row gap-4">
+        <div className="space-y-2.5 basis-2/4">
+          <Label>Category</Label>
+          <Controller
+            name="category"
+            control={control}
+            rules={{ required: "Course category is required" }}
+            render={({ field }) => (
+              <Select
+                onValueChange={(value) => field.onChange(value)}
+                value={field.value}
+              >
+                <SelectTrigger className="rounded-none max-w-72 w-full">
+                  <SelectValue placeholder="Select Category" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="web-development">
+                    Web Development
+                  </SelectItem>
+                  <SelectItem value="data-science">Data Science</SelectItem>
+                  <SelectItem value="machine-learning">
+                    AI & Machine Learning
+                  </SelectItem>
+                  <SelectItem value="cybersecurity">Cybersecurity</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
+          {errors.category && (
+            <p className="text-destructive text-sm">
+              {errors.category.message}
+            </p>
+          )}
+        </div>
+        <div className="space-y-2.5 basis-2/4 ">
+          <Label>Is this course popular?</Label>
+          <Controller
+            name="isPopular"
+            control={control}
+            rules={{ required: "This field is required" }}
+            render={({ field }) => (
+              <Select
+                onValueChange={(value) => field.onChange(value)}
+                value={field.value}
+              >
+                <SelectTrigger className="rounded-none max-w-72 w-full mt-2">
+                  <SelectValue placeholder="Is this course popular?" />
+                  <SelectContent>
+                    <SelectItem value="true">Yes</SelectItem>
+                    <SelectItem value="false">No</SelectItem>
+                  </SelectContent>
+                </SelectTrigger>
+              </Select>
+            )}
+          />
+          {errors.isPopular && (
+            <p className="text-sm text-destructive">
+              {errors.isPopular.message}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="flex items-center w-full  flex-col md:flex-row gap-4">
+        {" "}
+        <div className="space-y-2.5 basis-2/6">
+          <Label>Language</Label>
+          <Controller
+            name="language"
+            control={control}
+            rules={{ required: "Language is required" }}
+            render={({ field }) => (
+              <Select
+                onValueChange={(value) => field.onChange(value)}
+                value={field.value}
+              >
+                <SelectTrigger className="rounded-none max-w-72 w-full">
+                  <SelectValue placeholder="Select Language" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="English">English</SelectItem>
+                  <SelectItem value="Spanish">Spanish</SelectItem>
+                  <SelectItem value="French">French</SelectItem>
+                  <SelectItem value="German">German</SelectItem>
+                  <SelectItem value="Chinese">Chinese</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
+          {errors.language && (
+            <p className="text-sm text-destructive">
+              {errors.language.message}
+            </p>
+          )}
+        </div>
+        <div className="space-y-2.5 basis-2/6">
+          <Label>CoverImags</Label>
+          <div className="flex items-center gap-2">
+            <File />
+            <Input
+              type="file"
+              accept="image/*"
+              className="rounded-none cursor-pointer"
+              {...register("coverImage", {
+                required: "Cover image is required",
+                validate: (value) => {
+                  if (value?.length === 0) return "Please select an image";
+                  const file = value?.[0];
+                  if (!file?.type.startsWith("image/")) {
+                    return "Selected file must be an image";
+                  }
+                  if (file.size > 5 * 1024 * 1024) {
+                    return "Image size should not exceed 5MB";
+                  }
+                  return true;
+                },
+              })}
+            />
+          </div>
+          {errors.coverImage && (
+            <p className="text-sm text-destructive">
+              {errors.coverImage.message}
+            </p>
+          )}
+        </div>
+        <div className="space-y-2.5 basis-2/6 ">
+          <Label>Price</Label>
+          <Input
+            type="number"
+            placeholder="e.g. 49.99"
+            className="rounded-none"
+            {...register("price", {
+              required: "Price is required",
+              min: {
+                value: 0,
+                message: "Price cannot be negative",
+              },
+              max: {
+                value: 3000,
+                message: "Price cannot exceed $1000",
+              },
+            })}
+          />
+          {errors.price && (
+            <p className="text-sm text-destructive">{errors.price.message}</p>
+          )}
+        </div>
+      </div>
       <div className="space-y-1.5">
         <Label>Description</Label>
         <Textarea
           rows={4}
           placeholder="Briefly describe what this course is about..."
           className="rounded-none"
-          {...register("descriptions", {
+          {...register("description", {
             required: "Description is required",
             minLength: {
               value: 50,
@@ -140,9 +289,9 @@ function CreateCourseForm() {
             },
           })}
         />
-        {errors.descriptions && (
+        {errors.description && (
           <p className="text-sm text-destructive">
-            {errors.descriptions.message}
+            {errors.description.message}
           </p>
         )}
       </div>
@@ -150,27 +299,29 @@ function CreateCourseForm() {
       <div className="flex flex-col sm:flex-row gap-6">
         <div className="flex-1 space-y-1.5">
           <Label>Level</Label>
-          <Select
-            onValueChange={(value) =>
-              setValue("level", value, { shouldValidate: true })
-            }
-            value={levelValue}
-          >
-            <SelectTrigger
-              className="w-full rounded-none"
-              defaultValue="Beginner"
-            >
-              <SelectValue placeholder="Select a level" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Beginner">Beginner</SelectItem>
-              <SelectItem value="Intermediate">Intermediate</SelectItem>
-              <SelectItem value="Advanced">Advanced</SelectItem>
-              <SelectItem value="Beginner to Advanced">
-                Beginner to Advanced
-              </SelectItem>
-            </SelectContent>
-          </Select>
+          <Controller
+            name="level"
+            control={control}
+            rules={{ required: "Course level required" }}
+            render={({ field }) => (
+              <Select
+                onValueChange={(value) => field.onChange(value)}
+                value={field.value}
+              >
+                <SelectTrigger className="rounded-none  w-full">
+                  <SelectValue placeholder="Select the course level" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Beginner">Beginner</SelectItem>
+                  <SelectItem value="Intermediate">Intermediate</SelectItem>
+                  <SelectItem value="Advanced">Advanced</SelectItem>
+                  <SelectItem value="Beginner to Advanced">
+                    Beginner to Advanced
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
           {errors.level && (
             <p className="text-sm text-destructive">{errors.level.message}</p>
           )}
@@ -196,18 +347,19 @@ function CreateCourseForm() {
         </div>
       </div>
 
-      <div className="space-y-2 space-y-1.5">
+      <div className="space-y-2 ">
         <Label>What You Will Learn in this Course</Label>
         {fields.map((field, index) => (
           <div key={field.id} className="flex items-center ">
             <Input
               placeholder="Enter learning outcome..."
               className="rounded-none flex-grow"
-              {...register(`outComes.${index}`, {
+              {...register(`whatYouWillLearn.${index}`, {
                 required: "This outcome cannot be empty",
                 minLength: {
                   value: 10,
-                  message: "Outcome should be at least 10 characters long",
+                  message:
+                    "whatYouWillLearn should be at least 10 characters long",
                 },
               })}
             />
@@ -229,20 +381,61 @@ function CreateCourseForm() {
           className="rounded-none"
           onClick={() => append("")}
         >
-          + Add Outcome
+          + Add whatYouWillLearn.
         </Button>
-        {errors.outComes && (
+        {errors.whatYouWillLearn && (
           <p className="text-sm text-destructive">
-            {errors.outComes.message || "Please fill all outcomes"}
+            {errors.whatYouWillLearn.message ||
+              "Please fill all whatYouWillLearn"}
           </p>
         )}
       </div>
-
+      <div className="space-y-2.5">
+        <Label>Requirement for this course</Label>
+        {requirementFields.map((fields, index) => (
+          <div key={fields.id} className="flex items-center gap-0">
+            <Input
+              placeholder="Enter course requirements"
+              className="rounded-none"
+              {...register(`requirements.${index}`, {
+                required: "This field is required",
+                minLength: {
+                  value: 20,
+                  message: "Requirement should be at least 20 character long",
+                },
+              })}
+            />
+            {requirementFields.length > 1 && (
+              <Button
+                className="rounded-none"
+                type="button"
+                variant="destructive"
+                onClick={() => removeRequirement(index)}
+              >
+                Remove
+              </Button>
+            )}
+          </div>
+        ))}
+        <Button
+          className="rounded-none"
+          variant="outline"
+          type="button"
+          onClick={() => appendRequirement("")}
+        >
+          <Plus /> Add Requirement
+        </Button>
+        {errors.requirements && (
+          <p className="text-sm text-destructive">
+            {errors.requirements.message}
+          </p>
+        )}
+      </div>
       <div className="flex justify-end">
         <Button
           type="submit"
           className="rounded-none cursor-pointer font-medium md:w-auto"
-          disabled={Object.keys(errors).length > 0}
+          disabled={isSubmitting || !isValid}
         >
           Continue to Modules
         </Button>

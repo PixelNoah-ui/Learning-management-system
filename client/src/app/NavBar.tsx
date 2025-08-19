@@ -5,7 +5,7 @@ import NavBarMenu from "./NavBarMenu";
 
 export default function NavBar() {
   return (
-    <nav className="sticky  top-0 z-50 w-full px-8 py-3 spc bg-background shadow-md">
+    <nav className=" sticky  top-0 z-30 w-full px-8 py-3 spc bg-background shadow-md">
       <div className="max-w-7xl mx-auto flex items-center gap-5 justify-between">
         <div className="flex items-center gap-2">
           <div className="relative h-12 w-12">
@@ -18,31 +18,31 @@ export default function NavBar() {
         <div className=" hidden md:flex items-center gap-4">
           <ul className="flex items-center gap-6">
             <li className="relative group">
-              <Link href="/" className="inline-block">
+              <Link href="/" className="inline-block md:text-sm lg:text-base">
                 Home
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
             </li>
             <li className="relative group">
-              <Link href="/mycourse/12345">
+              <Link href="/mycourse/12345" className="md:text-sm lg:text-base">
                 My Course
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
             </li>
             <li className="relative group">
-              <Link href="/admin">
+              <Link href="/admin" className="md:text-sm lg:text-base">
                 Admin-dashboard
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
             </li>
             <li className="relative group">
-              <Link href="/about">
+              <Link href="/about " className="md:text-sm lg:text-base">
                 About Us{" "}
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
             </li>
             <li className="relative group">
-              <Link href="/contact">
+              <Link href="/contact" className="md:text-sm lg:text-base">
                 Contact Us{" "}
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
