@@ -22,6 +22,6 @@ export const SignUp = async (
       data: { user },
     });
   } catch (error) {
-    next(error); // Pass error to error-handling middleware
+    next(error);
   }
 };
