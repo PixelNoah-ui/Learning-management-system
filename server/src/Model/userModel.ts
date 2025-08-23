@@ -1,41 +1,31 @@
-import mongoose, { Document, Schema, Model } from "mongoose";
+import mongoose, { Model } from "mongoose";
 
-export interface IUser extends Document {
-  name: string;
-  email: string;
-  role: "admin" | "student" | "instructor";
-  avatart: string;
-  createdAt: Date;
-}
-
-const UserSchema = new Schema<IUser>({
-  name: {
-    type: String,
-    required: [true, "Please provide your name "],
-    trim: true,
+const userSchema = new mongoose.Schema(
+  {
+    username: {
+      type: String,
+      trim: true,
+    },
+    email: {
+      type: String,
+      unique: true,
+      required: [true, "Email is required"],
+      lowercase: true,
+    },
+    profileImage: {
+      type: String,
+      default:
+        "https://www.pngall.com/wp-content/uploads/5/Profile-PNG-High-Quality-Image.png",
+    },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
   },
-  email: {
-    type: String,
-    required: [true, "Please provide your email"],
-    unique: true,
-    lowercase: true,
-    trim: true,
-    match: [/.+@.+\..+/, "Please enter a valid email"],
-  },
+  { timestamps: true }
+);
 
-  role: {
-    type: String,
-    enum: ["student", "admin", "instructor"],
-    default: "student",
-  },
-  avatart: String,
-  createdAt: {
-    type: Date,
-    default: new Date(Date.now()),
-  },
-});
-
-const User: Model<IUser> =
-  mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
-
+type Iuser = mongoose.InferSchemaType<typeof userSchema>;
+const User: Model<Iuser> = mongoose.model<Iuser>("User", userSchema);
 export default User;
