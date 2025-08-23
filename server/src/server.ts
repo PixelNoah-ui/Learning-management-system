@@ -29,7 +29,10 @@ mongoose.connection.on("error", (err) => {
 const DB = dbUrl.replace("<db_password>", password);
 mongoose
   .connect(DB)
-  .then(() => console.log("DB connected successfully"))
+  .then(() => {
+    console.log("DB connected successfully");
+    console.log(mongoose.connection.name);
+  })
   .catch(() => console.log("DB connection "));
 
 const port = Number(process.env.PORT) | 8001;

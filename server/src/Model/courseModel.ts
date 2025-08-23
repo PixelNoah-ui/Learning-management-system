@@ -1,4 +1,5 @@
 import mongoose, { Model } from "mongoose";
+import type { types } from "util";
 
 const courseSchema = new mongoose.Schema({
   title: {
@@ -22,7 +23,7 @@ const courseSchema = new mongoose.Schema({
   description: {
     type: String,
     required: [true, "Course description is required"],
-    tr1m: true,
+    trim: true,
     minLength: [50, "Description must be at least 50 characters long"],
     maxLength: [2400, " Description can't exceed 2400 characters"],
   },
@@ -64,7 +65,7 @@ const courseSchema = new mongoose.Schema({
   category: {
     label: {
       type: String,
-      required: [true, "Course category is required"],
+      required: true,
       enum: [
         "Web Development",
         "UI/UX Design",
@@ -73,12 +74,12 @@ const courseSchema = new mongoose.Schema({
         "Machine Learning",
         "Artificial Intelligence",
         "Cloud Computing",
+        "Backend Development",
       ],
-      trim: true,
     },
     slug: {
       type: String,
-      required: [true, "Course category slug is required"],
+      required: true,
       enum: [
         "web-development",
         "ui/ux-design",
@@ -87,26 +88,23 @@ const courseSchema = new mongoose.Schema({
         "machine-learning",
         "artificial-intelligence",
         "cloud-computing",
-      ],
-      trim: true,
-      match: [
-        /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-        "Slug can only contain lowercase letters, numbers, and hyphens",
+        "backend-development",
       ],
     },
   },
+
   instructor: {
     name: {
       type: String,
       required: [true, "Instructor name is required"],
     },
     bio: String,
-    profileImages: {
+    profileImage: {
       type: String,
       default:
         "https://www.pngall.com/wp-content/uploads/5/Profile-PNG-High-Quality-Image.png",
     },
-    channelUerl: String,
+    channelUrl: String,
     socialMedia: {
       linkedin: String,
       twitter: String,
@@ -126,7 +124,7 @@ const courseSchema = new mongoose.Schema({
   },
   videoDetails: { duration: String, published: String, views: String },
   requirements: {
-    tyep: [String],
+    type: [String],
     required: [true, "Course requirements are required"],
     validate: {
       validator: function (arr: string[]) {

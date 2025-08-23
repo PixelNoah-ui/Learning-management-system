@@ -4,6 +4,7 @@ import {
   MessageCircle,
   MoreVertical,
   Pencil,
+  Timer,
   Trash,
 } from "lucide-react";
 import Image from "next/image";
@@ -14,20 +15,26 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { courseType } from "@/type/courseType";
 
-export default function AdminCourseCard() {
+type AdminCourseCardProps = {
+  course: courseType;
+};
+export default function AdminCourseCard({ course }: AdminCourseCardProps) {
   return (
     <div className="border space-y-3 text-center">
       <div className="relative w-full h-48">
         <Link href="/course">
           <Image
-            src="/bg.avif"
-            alt="Course thumbnail"
+            src={course.coverImage}
+            alt={course.title}
             fill
             className="object-cover"
           />
         </Link>
+      </div>
 
+      <Link href="/course" className="block px-5 py-6 space-y-2 relative">
         <div className="absolute z-10 top-1 right-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -45,30 +52,24 @@ export default function AdminCourseCard() {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-      </div>
-
-      <Link href="/course" className="block px-5 py-6 space-y-2">
         <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <Laptop2 className="w-4 h-4" />
-          John Snow
+          {course.instructor.name}
         </p>
-        <h2 className="text-lg md:text-xl font-semibold">
-          Learn JavaScript Full-Course
-        </h2>
+        <h2 className="text-lg md:text-xl font-semibold">{course.title}</h2>
       </Link>
 
       <div className="flex items-center border px-5 py-4 justify-between text-sm">
-        <div className="flex items-center gap-1.5">
-          <div className="flex items-center gap-1.5">
-            <Heart className="w-4 text-destructive fill-destructive h-4" />
-            466
-          </div>
-          <div className="flex items-center gap-1.5">
-            <MessageCircle className="w-4 h-4 text-muted-foreground fill-border" />
-            120
-          </div>
+        <div className="flex items-center gap-1.5 text-[16px]">
+          <Timer />
+          {course.videoDetails.duration}
         </div>
-        <span className="font-medium text-chart-2">Free</span>
+        <span className="font-bold text-chart-2">
+          {new Intl.NumberFormat("en-ET", {
+            style: "currency",
+            currency: "ETB",
+          }).format(course.price)}
+        </span>
       </div>
     </div>
   );

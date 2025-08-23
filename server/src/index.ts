@@ -2,18 +2,21 @@ import express from "express";
 import morgan from "morgan";
 import helmet from "helmet";
 import { globalError } from "./utils/globalError.js";
+import courseRouter from "./Router/courseRouter.js";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
 app.use(helmet());
 app.use(morgan("dev"));
+app.use(
+  cors({
+    origin: " http://10.153.71.214:3000", // your frontend URL
+    credentials: true, // allow cookies/auth headers
+  })
+);
 
-app.get("/", (req, res) => {
-  res.status(200).json({
-    status: "success",
-    message: "Welcome to the LMS API",
-  });
-});
+app.use("/api/v1/courses", courseRouter);
 
 app.all("/{*any}", (req, res, next) => {
   res.status(404).json({
