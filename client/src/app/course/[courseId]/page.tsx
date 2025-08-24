@@ -13,6 +13,7 @@ interface pageProps {
 export default function Page({ params }: pageProps) {
   const { courseId } = React.use(params);
   const { data, isLoading } = useGetCourse(courseId);
+  console.log(data?.relatedCourse);
 
   if (isLoading) return <Loading />;
   return (
@@ -24,8 +25,8 @@ export default function Page({ params }: pageProps) {
         >
           <div className="relative aspect-[16/9] w-full">
             <Image
-              src={data?.coverImage || ""}
-              alt={data?.title || "cover banner"}
+              src={data?.course?.coverImage || ""}
+              alt={data?.course?.title || "cover banner"}
               fill
               className="object-cover"
             />
@@ -33,18 +34,19 @@ export default function Page({ params }: pageProps) {
 
           <div className="space-y-4 px-6 py-8">
             <h1 className="text-2xl font-extrabold tracking-tight">
-              {data?.title}
+              {data?.course?.title}
             </h1>
             <div className="font-bold text-xl">
               {new Intl.NumberFormat("en-ET", {
                 style: "currency",
                 currency: "ETB",
                 minimumFractionDigits: 2,
-              }).format(data?.price || 0)}
+              }).format(data?.course?.price || 0)}
             </div>
 
             <div className="flex items-center text-lg font-medium text-muted-foreground gap-3">
-              <TimerIcon className="w-5 h-5" /> {data?.videoDetails.duration}
+              <TimerIcon className="w-5 h-5" />{" "}
+              {data?.course?.videoDetails.duration}
             </div>
             <div className="flex items-center gap-3 text-muted-foregroundfont-medium">
               <BookOpenCheck className="w-5 h-5" /> 12 Lessons
@@ -64,7 +66,7 @@ export default function Page({ params }: pageProps) {
               Course Description
             </h2>
             <p className="text-lg max-w-prose  leading-relaxed text-muted-foreground">
-              {data?.description}
+              {data?.course?.description}
             </p>
           </section>
 
@@ -73,7 +75,7 @@ export default function Page({ params }: pageProps) {
               Prerequisites
             </h2>
             <div className="space-y-3 text-base text-muted-foreground leading-relaxed">
-              {data?.requirements.map((requirement, index) => (
+              {data?.course?.requirements.map((requirement, index) => (
                 <p key={index}>{requirement}</p>
               ))}
             </div>
@@ -84,7 +86,7 @@ export default function Page({ params }: pageProps) {
               What You’ll Achieve by the End
             </h2>
             <ul className="list-disc list-inside text-muted-foreground space-y-2 text-base">
-              {data?.whatYouWillLearn.map((outCome, index) => (
+              {data?.course?.whatYouWillLearn.map((outCome, index) => (
                 <li key={index}>{outCome}</li>
               ))}
             </ul>
@@ -94,9 +96,9 @@ export default function Page({ params }: pageProps) {
       <div className="space-y-5">
         <h1 className="font-medium text-2xl md:text-3xl ">Related course</h1>
         <div className="flex flex-col sm:grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {/* {Array.from({ length: 4 }).map((_, i) => (
-            <CourseCard course={} key={i} />
-          ))} */}
+          {data?.relatedCourse?.map((relatedCourse) => (
+            <CourseCard course={relatedCourse} key={relatedCourse.slug} />
+          ))}
         </div>
       </div>
     </div>

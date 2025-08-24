@@ -16,6 +16,24 @@ export const getCourse = catchAsync(async (req, res, next) => {
     next(new AppError("There is no course with that Id", 404));
   }
 
+  const relatedCourse = await Course.find({
+    category: data?.category,
+    _id: { $ne: data?._id },
+  }).limit(4);
+
+  res.status(200).json({
+    status: "success",
+    data: {
+      course: data,
+      relatedCourse,
+    },
+  });
+});
+
+export const getFeatureCourse = catchAsync(async (req, res, next) => {
+  const data = await Course.find({ isPopular: true }).limit(4);
+
+  if (!data) throw new AppError("There is no Feature course", 404);
   res.status(200).json({
     status: "success",
     data,
