@@ -2,13 +2,12 @@
 import AdminCourseCard from "@/components/AdminCourseCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetCourses } from "@/hooks/useCourse";
+import { useGetCourses } from "@/hooks/usegetCourses";
 import Link from "next/link";
 import { courseType } from "@/type/courseType";
 
 export default function Page() {
   const { data, isLoading } = useGetCourses();
-  console.log(data);
 
   return (
     <div className="max-w-7xl mx-auto px-2 py-6">
@@ -19,7 +18,7 @@ export default function Page() {
         </Button>
       </div>
       <div className="h-[1px] w-full bg-border" />
-      <div className="max-w-7xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-2 xl:grid-cols-3 lg:gap-8">
+      <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
         {isLoading ? (
           <LoadingSkeloton />
         ) : (

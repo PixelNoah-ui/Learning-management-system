@@ -1,44 +1,49 @@
-import { Heart, Laptop2, MessageCircle } from "lucide-react";
+import { courseType } from "@/type/courseType";
+import { Laptop2, Timer } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function CourseCard() {
+interface pageProps {
+  course: courseType;
+}
+
+export default function CourseCard({ course }: pageProps) {
   return (
-    <>
-      <Link href="/course" className="border   space-y-3 text-center">
-        <div className="relative  w-full h-48">
-          <Image
-            src="/bg.avif"
-            alt="Course thumbnail"
-            fill
-            className=" object-cover"
-          />
-        </div>
+    <Link
+      href={`/course/${course?._id}`}
+      className="border space-y-3 text-center hover:shadow-lg transition-shadow duration-300  overflow-hidden"
+    >
+      <div className="relative aspect-[16/9] w-full h-auto overflow-hidden">
+        <Image
+          src={course?.coverImage || "/coverImage.webp"}
+          alt={course?.title || "cover banner"}
+          fill
+          className="object-cover"
+          sizes="100vw"
+          priority
+        />
+      </div>
 
-        <div className="px-5 py-6 space-y-2">
-          <p className="flex  items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Laptop2 className="w-4 h-4" />
-            John Snow
-          </p>
-          <h2 className="text-lg md:text-xl font-semibold">
-            Learn JavaScript Full-Course
-          </h2>
-        </div>
+      <div className="px-5 py-6 space-y-2">
+        <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+          <Laptop2 className="w-4 h-4" />
+          {course?.instructor.name}
+        </p>
+        <h2 className="text-lg md:text-xl font-semibold">{course?.title}</h2>
+      </div>
 
-        <div className="flex items-center border px-5 py-4 justify-between text-sm ">
-          <div className="flex items-center gap-1.5 ">
-            <div className="flex items-center gap-1.5">
-              <Heart className="w-4 text-destructive fill-destructive h-4" />
-              466
-            </div>
-            <div className="flex items-center gap-1.5">
-              <MessageCircle className="w-4 h-4 text-muted-foreground fill-border" />
-              120
-            </div>
-          </div>
-          <span className="font-medium text-chart-2">Free</span>
+      <div className="flex items-center border-t px-5 py-4 justify-between text-sm">
+        <div className="flex items-center gap-3">
+          <Timer />
+          <span>{course?.videoDetails.duration}</span>
         </div>
-      </Link>
-    </>
+        <span className="font-bold text-chart-2">
+          {new Intl.NumberFormat("en-ET", {
+            style: "currency",
+            currency: "ETB",
+          }).format(course?.price)}
+        </span>
+      </div>
+    </Link>
   );
 }

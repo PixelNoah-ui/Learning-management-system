@@ -1,12 +1,4 @@
-import {
-  Heart,
-  Laptop2,
-  MessageCircle,
-  MoreVertical,
-  Pencil,
-  Timer,
-  Trash,
-} from "lucide-react";
+import { Laptop2, MoreVertical, Pencil, Timer, Trash } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -23,8 +15,8 @@ type AdminCourseCardProps = {
 export default function AdminCourseCard({ course }: AdminCourseCardProps) {
   return (
     <div className="border space-y-3 text-center">
-      <div className="relative w-full h-48">
-        <Link href="/course">
+      <div className="relative aspect-[16/9] w-full">
+        <Link href={`/course/${course._id}`}>
           <Image
             src={course.coverImage}
             alt={course.title}
@@ -34,7 +26,10 @@ export default function AdminCourseCard({ course }: AdminCourseCardProps) {
         </Link>
       </div>
 
-      <Link href="/course" className="block px-5 py-6 space-y-2 relative">
+      <Link
+        href={`/course/${course._id}`}
+        className="block px-5 py-6 space-y-2 relative"
+      >
         <div className="absolute z-10 top-1 right-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -56,7 +51,7 @@ export default function AdminCourseCard({ course }: AdminCourseCardProps) {
           <Laptop2 className="w-4 h-4" />
           {course.instructor.name}
         </p>
-        <h2 className="text-lg md:text-xl font-semibold">{course.title}</h2>
+        <h2 className=" font-semibold">{course.title}</h2>
       </Link>
 
       <div className="flex items-center border px-5 py-4 justify-between text-sm">

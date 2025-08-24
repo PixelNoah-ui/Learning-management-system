@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
-  BookOpen,
   BookOpenText,
   GraduationCap,
   Library,

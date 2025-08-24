@@ -10,7 +10,7 @@ export default function PageSkeleton() {
 
       <div className="h-[1px] w-full bg-border" />
 
-      <div className="max-w-7xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-2 xl:grid-cols-3 lg:gap-8">
+      <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className="border space-y-3 text-center">
             <div className="relative w-full h-48">
