@@ -5,12 +5,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useGetCourses } from "@/hooks/usegetCourses";
 import Link from "next/link";
 import { courseType } from "@/type/courseType";
+import { PaginationBar } from "@/components/PaginationBar";
 
 export default function Page() {
   const { data, isLoading } = useGetCourses();
 
   return (
-    <div className="max-w-7xl mx-auto px-2 py-6">
+    <div className="max-w-7xl mx-auto px-2 space-y-8 py-6">
       <div className="flex pb-4 items-center justify-between gap-5">
         <h1 className="text-2xl font-bold">Courses</h1>
         <Button className="px-8 font-bold" asChild>
@@ -27,6 +28,7 @@ export default function Page() {
           ))
         )}
       </div>
+      <PaginationBar currentPage={34} totalPage={40} />
     </div>
   );
 }
