@@ -1,7 +1,9 @@
-import { api } from "@/components/utils/api";
 import { courseType } from "@/type/courseType";
 
 export const getFeatureCourse = async () => {
-  const res = await api.get("/courses/popular");
-  return res.data.data as courseType[];
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses/popular`);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || data.error || "something Wrong");
+
+  return data.data as courseType[];
 };

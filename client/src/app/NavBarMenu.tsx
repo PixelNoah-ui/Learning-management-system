@@ -37,11 +37,12 @@ export default function NavBarMenu() {
                 Home
               </li>
             </Link>
-            <Link
-              href="/mycourse/12345"
-              className="w-full"
-              onClick={handleClose}
-            >
+            <Link href="/courses" className="w-full" onClick={handleClose}>
+              <li className="hover:bg-border px-6 py-3 transition w-full">
+                Courses
+              </li>
+            </Link>
+            <Link href="/mycourse" className="w-full" onClick={handleClose}>
               <li className="hover:bg-border px-6 py-3 transition w-full">
                 My course
               </li>

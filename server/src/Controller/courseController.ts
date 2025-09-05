@@ -1,11 +1,29 @@
 import Course from "../Model/courseModel.js";
+import { ApiFeature } from "../utils/ApiFeature.js";
 import AppError from "../utils/AppErro.js";
 import { catchAsync } from "../utils/catchAsyn.js";
 
 export const getCourses = catchAsync(async (req, res, next) => {
-  const data = await Course.find();
+  console.log(req.query);
+  if (req.query.category && !Array.isArray(req.query.category)) {
+    req.query.category = [req.query.category];
+  }
+  const baseQuery = Course.find();
+  const apiFeature = new ApiFeature(baseQuery, req.query)
+    .filter()
+    .sort()
+    .pagination();
+
+  const data = await apiFeature.query;
+  const totalDocs = await Course.countDocuments();
+
+  const limit = 10;
+
+  const totalPage = Math.ceil(totalDocs / limit);
+
   res.status(200).json({
     status: "success",
+    totalPage,
     data,
   });
 });

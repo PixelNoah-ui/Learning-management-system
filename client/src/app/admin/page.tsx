@@ -1,15 +1,12 @@
-"use client";
 import AdminCourseCard from "@/components/AdminCourseCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetCourses } from "@/hooks/usegetCourses";
 import Link from "next/link";
 import { courseType } from "@/type/courseType";
-import { PaginationBar } from "@/components/PaginationBar";
+import { getCourses } from "@/api/getCourses";
+import { Suspense } from "react";
 
 export default function Page() {
-  const { data, isLoading } = useGetCourses();
-
   return (
     <div className="max-w-7xl mx-auto px-2 space-y-8 py-6">
       <div className="flex pb-4 items-center justify-between gap-5">
@@ -19,16 +16,9 @@ export default function Page() {
         </Button>
       </div>
       <div className="h-[1px] w-full bg-border" />
-      <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
-        {isLoading ? (
-          <LoadingSkeloton />
-        ) : (
-          data?.map((course: courseType) => (
-            <AdminCourseCard key={course.slug} course={course} />
-          ))
-        )}
-      </div>
-      <PaginationBar currentPage={34} totalPage={40} />
+      <Suspense fallback={<LoadingSkeloton />}>
+        <CourseLists />
+      </Suspense>
     </div>
   );
 }
@@ -61,5 +51,16 @@ function LoadingSkeloton() {
         </div>
       ))}
     </>
+  );
+}
+
+async function CourseLists() {
+  const data = await getCourses();
+  return (
+    <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
+      {data?.map((course: courseType) => (
+        <AdminCourseCard key={course.slug} course={course} />
+      ))}
+    </div>
   );
 }

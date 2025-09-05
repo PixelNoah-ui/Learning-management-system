@@ -24,7 +24,13 @@ export default function NavBar() {
               </Link>
             </li>
             <li className="relative group">
-              <Link href="/mycourse/12345" className="md:text-sm lg:text-base">
+              <Link href="/courses" className="md:text-sm lg:text-base">
+                Courses
+                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+              </Link>
+            </li>
+            <li className="relative group">
+              <Link href="/mycourse" className="md:text-sm lg:text-base">
                 My Course
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>

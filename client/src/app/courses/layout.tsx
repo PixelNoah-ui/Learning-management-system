@@ -22,9 +22,9 @@ export default function Layout({
     },
     {
       name: "Git & Version Control",
-      label: "git-version-control",
+      label: "version-control",
     },
   ];
 
-  return <SearchFields collections={collections}>{children}</SearchFields>;
+  return <SearchFields categorys={collections}>{children}</SearchFields>;
 }

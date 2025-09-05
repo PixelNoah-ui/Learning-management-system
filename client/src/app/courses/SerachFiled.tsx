@@ -6,24 +6,24 @@ import { Input } from "@/components/ui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 
-interface Collection {
+interface Category {
   name: string;
   label: string;
 }
 interface SearchFiledProps {
   children: React.ReactNode;
-  collections: Collection[];
+  categorys: Category[];
 }
 
 export default function SearchFields({
   children,
-  collections,
+  categorys,
 }: SearchFiledProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const [optimisticFilter, setOptimisticFilter] = useOptimistic({
-    collections: searchParams.getAll("collections"),
+    categorys: searchParams.getAll("categorys"),
     price_min: searchParams.get("price_min") || "",
     price_max: searchParams.get("price_max") || "",
     sort: searchParams.get("sort") || "",
@@ -31,8 +31,8 @@ export default function SearchFields({
 
   const [ispending, setTransition] = useTransition();
 
-  function updateFilter(collectionFilter: Partial<typeof optimisticFilter>) {
-    const newFilters = { ...optimisticFilter, ...collectionFilter };
+  function updateFilter(categoryFilter: Partial<typeof optimisticFilter>) {
+    const newFilters = { ...optimisticFilter, ...categoryFilter };
     const newSearchParms = new URLSearchParams(searchParams);
 
     Object.entries(newFilters).forEach(([key, value]) => {
@@ -52,16 +52,17 @@ export default function SearchFields({
   }
 
   return (
-    <div className="max-w-[1580px] mx-auto px-10 py-12 flex flex-col items-center lg:items-start lg:flex-row gap-6 lg:gap-8">
-      <aside className="basis-1/5 space-y-4 l lg:sticky  top-20">
+    <div className="max-w-[1580px] group mx-auto px-10 py-12 flex flex-col items-center lg:items-start lg:flex-row gap-6 lg:gap-8">
+      <aside
+        className="basis-1/5 space-y-4 l lg:sticky  top-20"
+        data-pending={ispending ? "" : undefined}
+      >
         <h1 className="text-xl font-bold ">Collection</h1>
         <div className="space-y-3">
           <CollectionFilter
-            collections={collections}
-            updateCollectionFilter={(collections) =>
-              updateFilter({ collections })
-            }
-            selectedCollection={optimisticFilter.collections}
+            categorys={categorys}
+            updateCollectionFilter={(categorys) => updateFilter({ categorys })}
+            selectedCollection={optimisticFilter.categorys}
           />
           <PriceFilter
             priceMax={optimisticFilter.price_max}
@@ -89,18 +90,18 @@ export default function SearchFields({
 }
 
 interface collectionFilterProps {
-  collections: Collection[];
+  categorys: Category[];
   selectedCollection: string[];
   updateCollectionFilter: (value: string[]) => void;
 }
 function CollectionFilter({
-  collections,
+  categorys,
   selectedCollection,
   updateCollectionFilter,
 }: collectionFilterProps) {
   return (
     <ul className="space-y-3">
-      {collections.map((collection, index) => (
+      {categorys?.map((collection, index) => (
         <li key={index}>
           <label className="flex items-center gap-1.5">
             <Checkbox
