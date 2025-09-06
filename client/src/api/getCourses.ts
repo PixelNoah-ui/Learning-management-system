@@ -26,7 +26,8 @@ export const getCourses = async (filter: CourseFilter = {}) => {
     throw new Error(data.message || data.error || "unkown Error");
   }
 
-  console.log(data);
-
-  return data.data as courseType[];
+  return {
+    courses: data.data as courseType[],
+    totalPage: data.totalPage as number,
+  };
 };

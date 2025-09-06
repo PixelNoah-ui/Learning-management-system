@@ -17,8 +17,16 @@ export class ApiFeature<T extends Document> {
     const excludeQuery = ["page", "sort"];
     excludeQuery.forEach((el) => delete queryObj[el]);
     for (const key in queryObj) {
-      if (Array.isArray(queryObj[key])) {
-        queryObj[key] = { $in: queryObj[key] }; // MongoDB $in operator
+      // Special case: category should map to category.slug
+      if (key === "category") {
+        if (Array.isArray(queryObj[key])) {
+          queryObj["category.slug"] = { $in: queryObj[key] };
+        } else {
+          queryObj["category.slug"] = queryObj[key];
+        }
+        delete queryObj[key]; // remove old category
+      } else if (Array.isArray(queryObj[key])) {
+        queryObj[key] = { $in: queryObj[key] };
       }
     }
     this.query = this.query.find(queryObj);
@@ -27,15 +35,23 @@ export class ApiFeature<T extends Document> {
 
   sort() {
     if (this.queryString.sort) {
-      const sortBy = this.queryString.sort.split(",").join(" ");
-      this.query = this.query.sort(sortBy);
+      const sortOptions: Record<string, string> = {
+        latest: "-createdAt",
+        price_asc: "price",
+        price_desc: "-price",
+      };
+
+      const sortBy = sortOptions[this.queryString.sort];
+      if (sortBy) {
+        this.query = this.query.sort(sortBy);
+      }
     }
     return this;
   }
 
-  pagination(): this {
+  pagination() {
     const limit = 12;
-    const page = parseInt(this.queryString.pages || "1", 10);
+    const page = parseInt(this.queryString.page || "1", 10);
     const skip = (page - 1) * limit;
 
     this.query = this.query.skip(skip).limit(limit);

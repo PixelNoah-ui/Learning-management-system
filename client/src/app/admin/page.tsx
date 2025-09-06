@@ -5,8 +5,14 @@ import Link from "next/link";
 import { courseType } from "@/type/courseType";
 import { getCourses } from "@/api/getCourses";
 import { Suspense } from "react";
-
-export default function Page() {
+import { PaginationBar } from "@/components/PaginationBar";
+interface pageProps {
+  searchParams: {
+    page?: string;
+  };
+}
+export default function Page({ searchParams }: pageProps) {
+  const { page } = searchParams;
   return (
     <div className="max-w-7xl mx-auto px-2 space-y-8 py-6">
       <div className="flex pb-4 items-center justify-between gap-5">
@@ -17,7 +23,7 @@ export default function Page() {
       </div>
       <div className="h-[1px] w-full bg-border" />
       <Suspense fallback={<LoadingSkeloton />}>
-        <CourseLists />
+        <CourseLists page={page || "1"} />
       </Suspense>
     </div>
   );
@@ -54,13 +60,16 @@ function LoadingSkeloton() {
   );
 }
 
-async function CourseLists() {
-  const data = await getCourses();
+async function CourseLists({ page }: { page: string }) {
+  const { courses, totalPage } = await getCourses();
   return (
-    <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
-      {data?.map((course: courseType) => (
-        <AdminCourseCard key={course.slug} course={course} />
-      ))}
+    <div className="space-y-6">
+      <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
+        {courses?.map((course: courseType) => (
+          <AdminCourseCard key={course.slug} course={course} />
+        ))}
+      </div>
+      <PaginationBar totalPage={totalPage} currentPage={parseInt(page)} />
     </div>
   );
 }

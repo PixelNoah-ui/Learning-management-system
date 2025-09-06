@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 
 interface Category {
-  name: string;
+  slug: string;
   label: string;
 }
 interface SearchFiledProps {
@@ -105,19 +105,19 @@ function CollectionFilter({
         <li key={index}>
           <label className="flex items-center gap-1.5">
             <Checkbox
-              id={collection.label}
-              checked={selectedCollection.includes(collection.label)}
+              id={collection.slug}
+              checked={selectedCollection.includes(collection.slug)}
               onCheckedChange={(checked) =>
                 updateCollectionFilter(
                   checked
-                    ? [...selectedCollection, collection.label]
+                    ? [...selectedCollection, collection.slug]
                     : selectedCollection.filter(
-                        (col) => col !== collection.label
+                        (col) => col !== collection.slug
                       )
                 )
               }
             />
-            <span className="line-clamp-1 break-all">{collection.name}</span>
+            <span className="line-clamp-1 break-all">{collection.label}</span>
           </label>
         </li>
       ))}
