@@ -3,6 +3,7 @@ import morgan from "morgan";
 import helmet from "helmet";
 import { globalError } from "./utils/globalError.js";
 import courseRouter from "./Router/courseRouter.js";
+import emailRouter from "./Router/emailRouter.js";
 import cors from "cors";
 
 const app = express();
@@ -11,12 +12,13 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "http://10.75.146.217:3000",
     credentials: true, // allow cookies/auth headers
   })
 );
 
 app.use("/api/v1/courses", courseRouter);
+app.use("/api/v1/contact", emailRouter);
 
 app.all("/{*any}", (req, res, next) => {
   res.status(404).json({

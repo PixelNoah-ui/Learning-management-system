@@ -4,6 +4,7 @@ import "./globals.css";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import Providers from "./Provider";
+import { Toaster } from "sonner";
 
 const tinos = Tinos({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </Providers>
+        <Toaster richColors/>
       </body>
     </html>
   );

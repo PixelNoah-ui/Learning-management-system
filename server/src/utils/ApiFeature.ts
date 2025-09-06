@@ -50,7 +50,7 @@ export class ApiFeature<T extends Document> {
   }
 
   pagination() {
-    const limit = 12;
+    const limit = 4;
     const page = parseInt(this.queryString.page || "1", 10);
     const skip = (page - 1) * limit;
 

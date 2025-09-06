@@ -4,7 +4,6 @@ import AppError from "../utils/AppErro.js";
 import { catchAsync } from "../utils/catchAsyn.js";
 
 export const getCourses = catchAsync(async (req, res, next) => {
-  console.log(req.query);
   if (req.query.category && !Array.isArray(req.query.category)) {
     req.query.category = [req.query.category];
   }
@@ -15,10 +14,11 @@ export const getCourses = catchAsync(async (req, res, next) => {
     .pagination();
 
   const data = await apiFeature.query;
-  const totalDocs = await Course.countDocuments();
+  const filteredCountQuery = Course.find();
+  new ApiFeature(filteredCountQuery, req.query).filter();
+  const totalDocs = await filteredCountQuery.countDocuments();
 
   const limit = 10;
-
   const totalPage = Math.ceil(totalDocs / limit);
 
   res.status(200).json({

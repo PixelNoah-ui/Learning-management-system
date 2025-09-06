@@ -17,6 +17,7 @@ interface PaginationProps {
 
 export function PaginationBar({ currentPage, totalPage }: PaginationProps) {
   const searchParams = useSearchParams();
+  if (totalPage <= 1) return null;
   function getLink(page: number) {
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set("page", page.toString());
