@@ -6,6 +6,7 @@ import { courseType } from "@/type/courseType";
 import { getCourses } from "@/api/getCourses";
 import { Suspense } from "react";
 import { PaginationBar } from "@/components/PaginationBar";
+import NoCourseFound from "@/components/NoCourseFound";
 interface pageProps {
   searchParams: {
     page?: string;
@@ -62,6 +63,7 @@ function LoadingSkeloton() {
 
 async function CourseLists({ page }: { page: string }) {
   const { courses, totalPage } = await getCourses();
+  if (courses.length === 0) return <NoCourseFound />;
   return (
     <div className="space-y-6">
       <div className="max-w-6xl pt-10 mx-auto grid grid-cols-1 px-4 gap-4  lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">

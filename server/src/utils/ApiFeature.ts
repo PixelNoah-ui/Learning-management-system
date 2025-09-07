@@ -2,6 +2,8 @@ import { Document, Query } from "mongoose";
 interface QueryString {
   pages?: string;
   sort?: string;
+  price_min?: string;
+  price_max?: string;
   [key: string]: any;
 }
 export class ApiFeature<T extends Document> {
@@ -14,22 +16,34 @@ export class ApiFeature<T extends Document> {
 
   filter() {
     const queryObj = { ...this.queryString };
-    const excludeQuery = ["page", "sort"];
+    const excludeQuery = ["page", "sort", "price_min", "price_max"];
     excludeQuery.forEach((el) => delete queryObj[el]);
     for (const key in queryObj) {
-      // Special case: category should map to category.slug
       if (key === "category") {
         if (Array.isArray(queryObj[key])) {
           queryObj["category.slug"] = { $in: queryObj[key] };
         } else {
           queryObj["category.slug"] = queryObj[key];
         }
-        delete queryObj[key]; // remove old category
+        delete queryObj[key];
       } else if (Array.isArray(queryObj[key])) {
         queryObj[key] = { $in: queryObj[key] };
       }
     }
     this.query = this.query.find(queryObj);
+
+    if (this.queryString.price_min || this.queryString.price_max) {
+      const priceFilter: any = {}; //this
+      if (this.queryString.price_min) {
+        priceFilter.$gte = Number(this.queryString.price_min);
+      }
+      if (this.queryString.price_max) {
+        priceFilter.$lte = Number(this.queryString.price_max);
+      }
+
+      this.query = this.query.find({ price: priceFilter });
+    }
+
     return this;
   }
 
@@ -50,7 +64,7 @@ export class ApiFeature<T extends Document> {
   }
 
   pagination() {
-    const limit = 4;
+    const limit = 8;
     const page = parseInt(this.queryString.page || "1", 10);
     const skip = (page - 1) * limit;
 

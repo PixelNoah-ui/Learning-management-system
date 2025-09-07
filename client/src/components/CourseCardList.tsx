@@ -1,6 +1,7 @@
 import { getCourses } from "@/api/getCourses";
 import CourseCard from "./CourseCard";
 import { PaginationBar } from "./PaginationBar";
+import NoCourseFound from "./NoCourseFound";
 
 interface PageProps {
   searchParams: {
@@ -11,6 +12,7 @@ interface PageProps {
 }
 export default async function CourseCardList({ searchParams }: PageProps) {
   const { courses, totalPage } = await getCourses(searchParams);
+  if (courses.length === 0) return <NoCourseFound />;
 
   const currentPage = parseInt(searchParams.page || "1", 10) || 1;
   return (

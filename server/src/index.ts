@@ -1,10 +1,10 @@
 import express from "express";
 import morgan from "morgan";
 import helmet from "helmet";
+import cors from "cors";
 import { globalError } from "./utils/globalError.js";
 import courseRouter from "./Router/courseRouter.js";
 import emailRouter from "./Router/emailRouter.js";
-import cors from "cors";
 
 const app = express();
 app.use(express.json());
