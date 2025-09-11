@@ -2,7 +2,7 @@ import mongoose, { Model } from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    username: {
+    name: {
       type: String,
       trim: true,
     },

@@ -1,5 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import User from "../Model/userModel.js";
+import { catchAsync } from "../utils/catchAsyn.js";
+import AppError from "../utils/AppErro.js";
 
 export const SignUp = async (
   req: Request,
@@ -25,3 +27,16 @@ export const SignUp = async (
     next(error);
   }
 };
+
+export const getUser = catchAsync(async (req, res, next) => {
+  const { email } = req.query;
+  const user = await User.findOne({ email });
+  if (!user) {
+    return next(new AppError("User does'nt exist", 404));
+  }
+
+  res.status(200).json({
+    status: "success",
+    data: user,
+  });
+});

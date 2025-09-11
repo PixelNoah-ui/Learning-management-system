@@ -5,6 +5,7 @@ import cors from "cors";
 import { globalError } from "./utils/globalError.js";
 import courseRouter from "./Router/courseRouter.js";
 import emailRouter from "./Router/emailRouter.js";
+import userRouter from "./Router/userRouter.js";
 
 const app = express();
 app.use(express.json());
@@ -19,6 +20,7 @@ app.use(
 
 app.use("/api/v1/courses", courseRouter);
 app.use("/api/v1/contact", emailRouter);
+app.use("/api/v1/user", userRouter);
 
 app.all("/{*any}", (req, res, next) => {
   res.status(404).json({
