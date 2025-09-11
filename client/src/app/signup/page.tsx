@@ -1,67 +1,60 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
-import { Github, Facebook } from "lucide-react";
+import { Github } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
-export default function SignIn() {
+export default function SignUp() {
   return (
-    <div className="flex justify-center items-center min-h-screen bg-border px-4">
-      <div className="bg-background  space-y-3 rounded-2xl shadow-md w-full max-w-md p-8 text-center">
-        <div className=" flex justify-center">
-          <div className="w-12 h-12 bg-border rounded-full flex items-center justify-center overflow-hidden">
+    <div className="h-screen flex items-center justify-center  px-4">
+      <div className="max-w-md w-full bg-background shadow-xl p-8 space-y-6 border">
+        <h1 className="text-3xl font-bold text-center text-primary">
+          Log in to Access
+        </h1>
+        <div className="flex justify-center">
+          <div className="relative w-32 h-22">
             <Image
-              src="/logo.png"
-              alt="PixelNoah Logo"
-              width={48}
-              height={48}
+              src="/logo.svg"
+              alt="Logo"
+              fill
+              className="object-contain"
+              priority
             />
           </div>
         </div>
-
-        <h2 className="text-xl font-semibold">Sign in to PixelNoah</h2>
-        <p className=" text-sm mt-1">
-          Welcome back! Please sign up to continue
+        <p className="text-center text-gray-500">
+          Choose a provider to continue
         </p>
 
-        <div className="flex justify-center gap-4 mt-6">
-          <button className="p-3 border rounded-lg hover:bg-border cursor-pointer">
+        <div className="space-y-4">
+          <Button className="w-full rounded-none cursor-pointer flex items-center justify-center gap-3  py-5 bg-background border border-border px-2 shadow-sm hover:bg-border/10 transition-all duration-200">
             <Image
-              src="/google.png"
-              alt="google"
-              height={20}
-              width={20}
-              className="fill-border"
+              src="https://www.svgrepo.com/show/475656/google-color.svg"
+              alt="Google"
+              width={24}
+              height={24}
             />
-          </button>
-          <button className="p-3 border rounded-lg hover:bg-border cursor-pointer">
-            <Facebook size={20} />
-          </button>
-          <button className="p-3 border rounded-lg hover:bg-border cursor-pointer">
-            <Github size={20} />
-          </button>
+            <span className="text-muted-foreground font-medium">
+              Continue with Google
+            </span>
+          </Button>
+
+          <Button className="w-full flex items-center justify-center gap-3 px-4  bg-foreground text-background cursor-pointer rounded-none py-5 shadow-md hover:bg-gray-800 transition-all duration-200">
+            <Github className="w-5 h-5" />
+            <span className="font-medium">Continue with GitHub</span>
+          </Button>
         </div>
 
-        <div className="flex items-center my-3">
-          <hr className="flex-grow border-border" />
-          <span className="px-2 text-muted-foreground text-sm">or</span>
-          <hr className="flex-grow border-border" />
-        </div>
-
-        <div className="text-left">
-          <label className="block text-sm font-medium text-muted-foreground">
-            Email address
-          </label>
-          <input
-            type="email"
-            placeholder="you@example.com"
-            className="mt-1 w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-          />
-        </div>
-
-        <Button className="rounded-none w-full cursor-pointer shadow">
-          Continue
-        </Button>
+        <p className="text-xs text-center text-gray-500">
+          By logging in, you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-gray-700">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline hover:text-gray-700">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

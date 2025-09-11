@@ -1,4 +1,4 @@
-import { getFeatureCourse } from "@/api/getFeatureCourse";
+import { getFeatureCourse } from "@/app/api/getFeatureCourse";
 import { useQuery } from "@tanstack/react-query";
 
 export const useGetFeatureCourse = () => {

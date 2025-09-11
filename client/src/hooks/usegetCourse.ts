@@ -1,4 +1,4 @@
-import { getCourse } from "@/api/getCourse";
+import { getCourse } from "@/app/api/getCourse";
 import { useQuery } from "@tanstack/react-query";
 
 export const useGetCourse = (courseId: string) => {

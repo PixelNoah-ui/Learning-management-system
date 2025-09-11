@@ -1,4 +1,4 @@
-import sendEmail from "@/api/sendEmail";
+import sendEmail from "@/app/api/sendEmail";
 import { ContactFormValues } from "@/app/contact/page";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";

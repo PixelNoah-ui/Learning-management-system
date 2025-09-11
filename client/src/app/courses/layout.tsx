@@ -1,4 +1,4 @@
-import { getCourses } from "@/api/getCourses";
+import { getCourses } from "../api/getCourses";
 import SearchFields from "./SerachFiled";
 
 export default async function Layout({

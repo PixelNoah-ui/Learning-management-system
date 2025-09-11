@@ -1,7 +1,7 @@
-import { getCourses } from "@/api/getCourses";
 import CourseCard from "./CourseCard";
 import { PaginationBar } from "./PaginationBar";
 import NoCourseFound from "./NoCourseFound";
+import { getCourses } from "@/app/api/getCourses";
 
 interface PageProps {
   searchParams: {
