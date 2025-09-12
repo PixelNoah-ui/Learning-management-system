@@ -2,6 +2,7 @@ import { Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { signInAction } from "@/lib/actions";
 
 export default function SignUp() {
   return (
@@ -26,22 +27,27 @@ export default function SignUp() {
         </p>
 
         <div className="space-y-4">
-          <Button className="w-full rounded-none cursor-pointer flex items-center justify-center gap-3  py-5 bg-background border border-border px-2 shadow-sm hover:bg-border/10 transition-all duration-200">
-            <Image
-              src="https://www.svgrepo.com/show/475656/google-color.svg"
-              alt="Google"
-              width={24}
-              height={24}
-            />
-            <span className="text-muted-foreground font-medium">
-              Continue with Google
-            </span>
-          </Button>
-
-          <Button className="w-full flex items-center justify-center gap-3 px-4  bg-foreground text-background cursor-pointer rounded-none py-5 shadow-md hover:bg-gray-800 transition-all duration-200">
-            <Github className="w-5 h-5" />
-            <span className="font-medium">Continue with GitHub</span>
-          </Button>
+          <form action={signInAction}>
+            <input type="hidden" name="provider" value="google" />
+            <Button className="w-full rounded-none cursor-pointer flex items-center justify-center gap-3  py-5 bg-background border border-border px-2 shadow-sm hover:bg-border/10 transition-all duration-200">
+              <Image
+                src="https://www.svgrepo.com/show/475656/google-color.svg"
+                alt="Google"
+                width={24}
+                height={24}
+              />
+              <span className="text-muted-foreground font-medium">
+                Continue with Google
+              </span>
+            </Button>
+          </form>
+          <form action={signInAction}>
+            <input type="hidden" name="provider" value="github" />
+            <Button className="w-full flex items-center justify-center gap-3 px-4  bg-foreground text-background cursor-pointer rounded-none py-5 shadow-md hover:bg-gray-800 transition-all duration-200">
+              <Github className="w-5 h-5" />
+              <span className="font-medium">Continue with GitHub</span>
+            </Button>
+          </form>
         </div>
 
         <p className="text-xs text-center text-gray-500">

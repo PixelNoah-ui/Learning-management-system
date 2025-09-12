@@ -3,6 +3,8 @@ import Google from "next-auth/providers/google";
 import GitHub from "next-auth/providers/github";
 import { getUser } from "./app/api/getUser";
 import { createUser } from "./app/api/createUser";
+import { getAccountLinked } from "./app/api/getAccountLink";
+import { createAccountLink } from "./app/api/createAccountLink";
 export const {
   auth,
   handlers: { GET, POST },
@@ -20,20 +22,52 @@ export const {
     }),
   ],
   callbacks: {
-    authorized: ({ auth }) => !!auth?.user,
-    async signIn: ({ user }) {
+    authorized: ({ auth }) => {
+      return !!auth?.user;
+    },
+    async signIn({ user, account }) {
       try {
-        const existingUser = await getUser(user.email);
-        if (!existingUser)
-          await createUser({
-            email: user.email,
+        if (!user.name || !user.email || !account) {
+          console.log("something wrong");
+          return false;
+        }
+        let existingUser = await getUser(user.email);
+        if (account.provider !== "google" && account.provider !== "github") {
+          console.error("Unsupported provider:", account.provider);
+          return false;
+        }
+
+        if (!existingUser) {
+          const createdUser = await createUser({
             name: user.name,
-            profileImage: user.image,
+            email: user.email,
+            profileImage: user.image ?? "",
           });
+          existingUser = createdUser;
+        }
+        const linkedAccount = await getAccountLinked({
+          provider: account?.provider,
+          providerAccountId: account?.providerAccountId,
+        });
+
+        if (!linkedAccount) {
+          await createAccountLink({
+            userId: existingUser._id,
+            provider: account.provider,
+            providerAccountId: account.providerAccountId,
+          });
+        }
         return true;
       } catch (error) {
+        console.error("Error during sign-in:", error);
         return false;
       }
+    },
+    async session({ session }) {
+      const data = await getUser(session.user.email);
+      session.user.id = data._id;
+      session.user.role = data.role;
+      return session;
     },
   },
   pages: {

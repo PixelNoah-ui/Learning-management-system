@@ -13,7 +13,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "http://10.75.146.217:3000",
+    origin: "http://localhost:3000",
     credentials: true, // allow cookies/auth headers
   })
 );

@@ -7,5 +7,6 @@ export async function getUser(email: string) {
     return null;
   }
 
-  return response.json();
+  const result = await response.json();
+  return result.data;
 }

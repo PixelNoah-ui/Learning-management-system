@@ -20,5 +20,5 @@ export async function createUser(data: UserProps) {
   }
 
   const result = await response.json();
-  toast.success(result.message || "you have successfully signup");
+  return result.data;
 }
