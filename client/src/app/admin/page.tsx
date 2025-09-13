@@ -3,16 +3,23 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 import { courseType } from "@/type/courseType";
-import { getCourses } from "@/api/getCourses";
 import { Suspense } from "react";
 import { PaginationBar } from "@/components/PaginationBar";
 import NoCourseFound from "@/components/NoCourseFound";
+import { getCourses } from "../api/getCourses";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 interface pageProps {
   searchParams: {
     page?: string;
   };
 }
-export default function Page({ searchParams }: pageProps) {
+export default async function Page({ searchParams }: pageProps) {
+  const session = await auth();
+
+  if (!session || session.user.role !== "admin") {
+    redirect("/unauthorized");
+  }
   const { page } = searchParams;
   return (
     <div className="max-w-7xl mx-auto px-2 space-y-8 py-6">

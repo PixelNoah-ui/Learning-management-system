@@ -11,8 +11,18 @@ import {
 } from "@/components/ui/sheet";
 import { MenuIcon } from "lucide-react";
 import Link from "next/link";
-
-export default function NavBarMenu() {
+interface NavBarMenuProps {
+  session: {
+    user?: {
+      name?: string | null;
+      email?: string | null;
+      image?: string | null;
+      role?: string; // if you use custom role
+    };
+    expires?: string;
+  } | null;
+}
+export default function NavBarMenu({ session }: NavBarMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleClose = () => setIsOpen(false);
@@ -47,11 +57,13 @@ export default function NavBarMenu() {
                 My course
               </li>
             </Link>
-            <Link href="/admin" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border px-6 py-3 transition w-full">
-                Admin-dashboard
-              </li>
-            </Link>
+            {session?.user?.role === "admin" && (
+              <Link href="/admin" className="w-full" onClick={handleClose}>
+                <li className="hover:bg-border px-6 py-3 transition w-full">
+                  Admin-dashboard
+                </li>
+              </Link>
+            )}
             <Link href="/about" className="w-full" onClick={handleClose}>
               <li className="hover:bg-border px-6 py-3 transition w-full">
                 About Us

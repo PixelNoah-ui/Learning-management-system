@@ -65,8 +65,10 @@ export const {
     },
     async session({ session }) {
       const data = await getUser(session.user.email);
-      session.user.id = data._id;
-      session.user.role = data.role;
+      if (data) {
+        session.user.id = data._id;
+        session.user.role = data.role;
+      }
       return session;
     },
   },
