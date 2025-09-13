@@ -3,14 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import NavBarMenu from "./NavBarMenu";
 import { auth } from "@/auth";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { LogOut } from "lucide-react";
+import ProfileDownMenu from "@/components/ProfileDownMenu";
 
 export default async function NavBar() {
   const session = await auth();
@@ -70,34 +63,7 @@ export default async function NavBar() {
           </ul>
           <div>
             {session && session.user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-2">
-                  {session.user.image ? (
-                    <Image
-                      src={session.user.image}
-                      alt={session.user.name || "profile"}
-                      width={36}
-                      height={36}
-                      className="rounded-full object-cover border-2 border-border"
-                    />
-                  ) : (
-                    <div className="w-9 h-9 flex items-center justify-center rounded-full bg-primary text-white font-bold">
-                      {session.user.name?.charAt(0).toUpperCase() || "U"}
-                    </div>
-                  )}
-                </DropdownMenuTrigger>
-
-                <DropdownMenuContent className="rounded-none">
-                  <DropdownMenuItem className="font-medium">
-                    {session.user.name || "User"}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
-                    <LogOut className="w-4 h-4" />
-                    <span>Logout</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <ProfileDownMenu session={session} />
             ) : (
               <Button
                 asChild

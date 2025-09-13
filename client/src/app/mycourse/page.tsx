@@ -6,9 +6,28 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { GraduationCap } from "lucide-react";
+import { BookOpen, GraduationCap } from "lucide-react";
+import getMycourse from "../api/getMycourse";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
-export default function MyCoursePage() {
+export default async function MyCoursePage() {
+  const courses = await getMycourse();
+  if (courses.length === 0) {
+    return (
+      <div className="max-w-3xl mx-auto flex flex-col items-center justify-center h-[60vh] text-center space-y-4">
+        <BookOpen className="w-16 h-16 text-muted-foreground" />
+        <h2 className="text-2xl font-semibold">No Courses Enrolled</h2>
+        <p className="text-muted-foreground">
+          You haven’t enrolled in any courses yet. Explore our courses and start
+          learning today!
+        </p>
+        <Button asChild className="rounded-none py-2">
+          <Link href="/courses">Browse Courses</Link>
+        </Button>
+      </div>
+    );
+  }
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-7">
       <div className="flex flex-col items-center">
@@ -35,8 +54,8 @@ export default function MyCoursePage() {
       </div>
 
       <div className="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-8">
-        {Array.from({ length: 12 }).map((_, index) => (
-          <CourseCard key={index} />
+        {courses.map((course) => (
+          <CourseCard key={course._id.$oid} course={course} />
         ))}
       </div>
     </div>

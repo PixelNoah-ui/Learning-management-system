@@ -9,8 +9,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { MenuIcon } from "lucide-react";
+import { LogOut, MenuIcon } from "lucide-react";
 import Link from "next/link";
+import { logoutAction } from "@/lib/actions";
 interface NavBarMenuProps {
   session: {
     user?: {
@@ -26,6 +27,9 @@ export default function NavBarMenu({ session }: NavBarMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleClose = () => setIsOpen(false);
+  function handleLogout() {
+    logoutAction();
+  }
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -76,12 +80,22 @@ export default function NavBarMenu({ session }: NavBarMenuProps) {
             </Link>
           </ul>
           <div className="px-6 py-3">
-            <Button
-              asChild
-              className="px-4 rounded-full bg-primary text-background"
-            >
-              <Link href="/signup">Signup</Link>
-            </Button>
+            {session?.user ? (
+              <div
+                className="flex items-center gap-2   text-red-600 cursor-pointer transition-colors duration-200"
+                onClick={() => handleLogout}
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="font-medium">Logout</span>
+              </div>
+            ) : (
+              <Button
+                asChild
+                className="px-4 rounded-full bg-primary text-background"
+              >
+                <Link href="/signup">Signup</Link>
+              </Button>
+            )}
           </div>
         </div>
       </SheetContent>

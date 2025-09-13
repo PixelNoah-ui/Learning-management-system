@@ -1,5 +1,5 @@
 "use server";
-import { signIn } from "@/auth";
+import { signIn, signOut } from "@/auth";
 
 export async function signInAction(formData: FormData) {
   const provider = formData.get("provider") as string;
@@ -7,4 +7,8 @@ export async function signInAction(formData: FormData) {
     return;
   }
   await signIn(provider, { redirectTo: "/" });
+}
+
+export async function logoutAction() {
+  await signOut({ redirectTo: "/" });
 }

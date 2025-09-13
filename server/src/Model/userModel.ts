@@ -1,4 +1,4 @@
-import mongoose, { Model } from "mongoose";
+import mongoose, { Model, Types } from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
@@ -26,6 +26,9 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-type Iuser = mongoose.InferSchemaType<typeof userSchema>;
+type UserSchemaType = mongoose.InferSchemaType<typeof userSchema>;
+
+// 2️⃣ Then extend it to include _id
+export type Iuser = UserSchemaType & { _id: Types.ObjectId };
 const User: Model<Iuser> = mongoose.model<Iuser>("User", userSchema);
 export default User;

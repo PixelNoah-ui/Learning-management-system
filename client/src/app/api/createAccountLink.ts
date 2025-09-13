@@ -17,6 +17,5 @@ export async function createAccountLink(provider: CreateAccountLinkProps) {
     return null;
   }
 
-  const result = await response.json();
-  return result;
+  await response.json();
 }

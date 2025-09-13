@@ -1,7 +1,13 @@
+import EnrolmentCourse from "../Model/courseEnrolmentModel.js";
 import Course from "../Model/courseModel.js";
+import type { Iuser } from "../Model/userModel.js";
 import { ApiFeature } from "../utils/ApiFeature.js";
 import AppError from "../utils/AppErro.js";
 import { catchAsync } from "../utils/catchAsyn.js";
+import type { Request } from "express";
+interface AuthRequest extends Request {
+  user?: Iuser;
+}
 
 export const getCourses = catchAsync(async (req, res, next) => {
   if (req.query.category && !Array.isArray(req.query.category)) {
@@ -58,3 +64,17 @@ export const getFeatureCourse = catchAsync(async (req, res, next) => {
     data,
   });
 });
+
+export const getEnrolledCourse = catchAsync(
+  async (req: AuthRequest, res, next) => {
+    if (!req.user) {
+      return next(new AppError("User doesn't exist", 401));
+    }
+    const course = await EnrolmentCourse.find({ user: req.user._id });
+
+    res.status(200).json({
+      status: "success",
+      data: course,
+    });
+  }
+);
