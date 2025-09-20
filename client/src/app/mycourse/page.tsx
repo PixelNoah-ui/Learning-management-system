@@ -10,6 +10,7 @@ import { BookOpen, GraduationCap } from "lucide-react";
 import getMycourse from "../api/getMycourse";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import MyCourseCard from "@/components/MyCourseCard";
 
 export default async function MyCoursePage() {
   const courses = await getMycourse();
@@ -54,8 +55,8 @@ export default async function MyCoursePage() {
       </div>
 
       <div className="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-8">
-        {courses.map((course) => (
-          <CourseCard key={course._id.$oid} course={course} />
+        {courses.map((data) => (
+          <MyCourseCard key={data.course.slug} course={data.course} />
         ))}
       </div>
     </div>

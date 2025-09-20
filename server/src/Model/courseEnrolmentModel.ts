@@ -1,13 +1,17 @@
 import mongoose, { Model } from "mongoose";
 
 const enrolmentCourseSchema = new mongoose.Schema({
-  student: {
+  user: {
     type: mongoose.Schema.ObjectId,
     ref: "User",
   },
   course: {
     type: mongoose.Schema.ObjectId,
     ref: "Course",
+  },
+  price: {
+    type: Number,
+    required: [true, "Course price is required"],
   },
   enrolmentDate: {
     type: Date,

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-muted text-muted-foreground border-t py-10">
+    <footer className="bg-muted z-50 text-muted-foreground border-t py-10">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
           <h2 className="text-2xl font-semibold text-foreground mb-2">

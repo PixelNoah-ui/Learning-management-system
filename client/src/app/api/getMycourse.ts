@@ -1,8 +1,15 @@
+import { auth } from "@/auth";
 import { courseType } from "@/type/courseType";
-
-export default async function getMycourse() {
+interface EnrolledCourseType {
+  _id: string;
+  user: string;
+  course: courseType;
+  price: number;
+}
+export default async function getMycourse(): Promise<EnrolledCourseType[]> {
+  const session = await auth();
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/courses/mycourse`
+    `${process.env.NEXT_PUBLIC_API_URL}/courses/mycourse?userId=${session?.user?.id}`
   );
   if (!response.ok) {
     const errorData = await response.json();
@@ -10,5 +17,6 @@ export default async function getMycourse() {
     return [];
   }
   const result = await response.json();
-  return result.data as courseType[];
+
+  return result.data;
 }

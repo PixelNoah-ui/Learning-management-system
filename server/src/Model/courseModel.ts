@@ -137,4 +137,5 @@ const courseSchema = new mongoose.Schema({
 
 type Icourse = mongoose.InferSchemaType<typeof courseSchema>;
 const Course: Model<Icourse> = mongoose.model<Icourse>("Course", courseSchema);
+
 export default Course;

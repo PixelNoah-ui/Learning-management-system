@@ -77,7 +77,10 @@ function CreateCourseForm() {
     mode: "onChange",
   });
 
-  const { fields, append, remove } = useFieldArray<FormData>({
+  const { fields, append, remove } = useFieldArray<
+    FormData,
+    "whatYouWillLearn"
+  >({
     control,
     name: "whatYouWillLearn",
   });
@@ -86,7 +89,7 @@ function CreateCourseForm() {
     fields: requirementFields,
     append: appendRequirement,
     remove: removeRequirement,
-  } = useFieldArray<FormData>({
+  } = useFieldArray<FormData, "requirements">({
     control,
     name: "requirements",
   });

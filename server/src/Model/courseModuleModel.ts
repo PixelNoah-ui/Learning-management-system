@@ -41,7 +41,7 @@ const moduleSchema = new mongoose.Schema({
 
 const courseContentSchema = new mongoose.Schema({
   courseId: {
-    type: mongoose.Schema.Types.ObjectId,
+    type: mongoose.Schema.ObjectId,
     ref: "Course",
   },
   modules: {

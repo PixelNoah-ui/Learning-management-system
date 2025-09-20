@@ -31,4 +31,16 @@ export interface courseType {
     views: string;
   };
   requirements: string[];
+  modules: ModuleType[];
+}
+
+export interface ModuleType {
+  sectionTitle: string;
+  lessons: LessonType[];
+}
+
+export interface LessonType {
+  title: string;
+  lessonUrl: string;
+  duration: number;
 }

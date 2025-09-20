@@ -3,16 +3,13 @@ import User, { type Iuser } from "../Model/userModel.js";
 import { catchAsync } from "../utils/catchAsyn.js";
 import AppError from "../utils/AppErro.js";
 import Account from "../Model/accountModel.js";
-interface AuthRequest extends Request {
-  user?: Iuser;
-}
-export const signUp = catchAsync(async (req: AuthRequest, res, next) => {
+
+export const signUp = catchAsync(async (req, res, next) => {
   const { name, email, profileImage } = req.body;
   if (!email) {
     return next(new AppError("email is required", 401));
   }
   const user = await User.create({ name, email, profileImage });
-  req.user = user;
   res.status(200).json({
     status: "success",
     data: user,
