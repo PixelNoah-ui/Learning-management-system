@@ -34,7 +34,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </Providers>
-        <Toaster richColors/>
+        <Toaster richColors />
       </body>
     </html>
   );

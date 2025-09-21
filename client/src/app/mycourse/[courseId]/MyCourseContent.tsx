@@ -31,15 +31,14 @@ export function MyCourseContent({ course }: MyCourseContentProps) {
   const getEmbedUrl = (url: string) => {
     const urlObj = new URL(url);
     const videoId = urlObj.pathname.split("/").pop();
-    const start = urlObj.searchParams.get("start") || "0"; // Default to 0 if not provided
-    const end = urlObj.searchParams.get("end"); // No default for end
+    const start = urlObj.searchParams.get("start") || "0";
+    const end = urlObj.searchParams.get("end");
 
-    // Construct the embed URL
     let embedUrl = `https://www.youtube.com/embed/${videoId}?start=${start}`;
     if (end) embedUrl += `&end=${end}`;
-    embedUrl += "&autoplay=0&controls=1&rel=0"; // Additional parameters for player behavior
+    embedUrl += "&autoplay=0&controls=1&rel=0";
 
-    console.log("Constructed Embed URL:", embedUrl); // For debugging
+    console.log("Constructed Embed URL:", embedUrl);
     return embedUrl;
   };
 

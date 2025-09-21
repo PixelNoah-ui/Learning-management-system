@@ -31,7 +31,7 @@ export default function ProfileDownMenu({ session }: sessionType) {
       <DropdownMenuTrigger className="flex items-center gap-2">
         {session.user.image ? (
           <Image
-            src={session.user.image}
+            src={session.user.image || "/profile.png"}
             alt={session.user.name || "profile"}
             width={36}
             height={36}
