@@ -72,7 +72,6 @@ function CreateCourseForm() {
     control,
     handleSubmit,
     formState: { errors, isSubmitting, isValid },
-    watch,
   } = useForm<FormData>({
     mode: "onChange",
   });
@@ -95,7 +94,26 @@ function CreateCourseForm() {
   });
 
   function onSubmit(data: FormData) {
-    console.log(data);
+    const formData = new FormData();
+    Object.keys(data).forEach((key) => {
+      const value = data[key as keyof FormData];
+
+      if (Array.isArray(value)) {
+        value.forEach((item) => formData.append(key, item));
+      } else if (
+        key === "coverImage" &&
+        value instanceof FileList &&
+        value.length > 0
+      ) {
+        // Append the name of the file instead of the file itself
+        const file = value[0]; // Get the first file
+        formData.append("coverImage", file.name); // Append the file name
+      } else if (typeof value === "string" || typeof value === "number") {
+        // Append only strings and numbers
+        formData.append(key, value.toString()); // Convert number to string
+      }
+    });
+    console.log("Form Data Entries:", formData);
     router.push("/admin/course/25325/modules");
   }
 

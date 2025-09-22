@@ -42,7 +42,7 @@ export default async function NavBar() {
             {session?.user.role === "admin" && (
               <Link href="/admin" className="md:text-sm lg:text-base">
                 <li className="relative group">
-                  Admin-dashboard
+                  Admin
                   <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
                 </li>
               </Link>

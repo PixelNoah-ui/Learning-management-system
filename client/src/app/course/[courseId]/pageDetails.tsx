@@ -7,15 +7,26 @@ import { useGetCourse } from "@/hooks/usegetCourse";
 import Loading from "./loading";
 import { Loader2 } from "lucide-react";
 import { useCheckoutSession } from "@/hooks/useChecoutSession";
+import { useRouter } from "next/navigation";
 export default function PageDetails({
   courseId,
   email,
+  isAiuthenticated,
 }: {
   courseId: string;
   email: string;
+  isAiuthenticated: boolean;
 }) {
   const { data, isLoading } = useGetCourse(courseId);
   const { checkout, isPending } = useCheckoutSession(courseId, email);
+
+  const router = useRouter();
+  function handleClick() {
+    if (!isAiuthenticated) {
+      return router.push("/signup");
+    }
+    checkout();
+  }
 
   if (isLoading) return <Loading />;
   return (
@@ -54,10 +65,8 @@ export default function PageDetails({
               <BookOpenCheck className="w-5 h-5" /> 12 Lessons
             </div>
             <Button
-              onClick={() => {
-                checkout();
-                console.log("checkout clicked");
-              }}
+              onClick={handleClick}
+              disabled={isPending}
               className="px-8 py-3 cursor-pointer rounded-full text-background font-bold flex items-center justify-center gap-2"
             >
               {isPending ? (

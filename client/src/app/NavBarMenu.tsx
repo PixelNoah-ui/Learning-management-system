@@ -64,7 +64,7 @@ export default function NavBarMenu({ session }: NavBarMenuProps) {
             {session?.user?.role === "admin" && (
               <Link href="/admin" className="w-full" onClick={handleClose}>
                 <li className="hover:bg-border px-6 py-3 transition w-full">
-                  Admin-dashboard
+                  Admin
                 </li>
               </Link>
             )}

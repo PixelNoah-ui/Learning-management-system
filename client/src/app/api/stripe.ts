@@ -10,7 +10,7 @@ export async function checkoutButton(courseId: string, email: string) {
   );
   const data = await response.json();
   const stripe = await stripePromise;
-  console.log("Redirecting to checkout with session ID:", data);
+
   stripe?.redirectToCheckout({ sessionId: data.session.id });
   return response.json();
 }

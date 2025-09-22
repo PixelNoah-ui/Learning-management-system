@@ -1,8 +1,11 @@
 import express from "express";
 import {
+  createCourse,
+  createCourseModule,
   getCourse,
   getCourses,
   getFeatureCourse,
+  updateCourse,
 } from "../Controller/courseController.js";
 import {
   getEnrolledCourses,
@@ -16,5 +19,10 @@ router
   .get("/myCourse", getEnrolledCourses)
   .get("/myCourse/:courseId", getMyEnrolledCourse);
 router.get("/:courseId", getCourse);
+router
+  .post("/create", createCourse)
+  .post("/:courseId/modules", createCourseModule);
+router.put("/courseId/updateCourse", updateCourse);
+router.delete("/courseId/deleteCourse");
 
 export default router;

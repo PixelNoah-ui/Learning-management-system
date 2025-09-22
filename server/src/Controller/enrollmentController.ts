@@ -1,78 +1,73 @@
 import EnrolmentCourse from "../Model/courseEnrolmentModel.js";
 import type { Request } from "express";
 import Course from "../Model/courseModel.js";
-import type { Iuser } from "../Model/userModel.js";
 import { catchAsync } from "../utils/catchAsyn.js";
-import Stripe from "stripe";
 import AppError from "../utils/AppErro.js";
 import User from "../Model/userModel.js";
 import CourseModule from "../Model/courseModuleModel.js";
-// const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
+import dotenv from "dotenv";
+import Stripe from "stripe";
 
-// export const getCheckoutSession = catchAsync(
-//   async (req: AuthRequest, res, next) => {
-//     const courseId = req.params.courseId;
-//     if (!courseId) {
-//       return next(new AppError("Course ID is required", 400));
-//     }
-//     const course = await Course.findById(courseId);
-//     if (!course) {
-//       return next(new AppError("No course found with that ID", 404));
-//     }
-//     if (!req.user?.email) {
-//       return next(new AppError("User email is required for checkout", 400));
-//     }
+dotenv.config();
 
-//     const alreadyEnrolled = await EnrolmentCourse.findOne({
-//       user: req.user?._id,
-//       course: courseId,
-//     });
-//     if (alreadyEnrolled) {
-//       return next(new AppError("You are already enrolled in this course", 400));
-//     }
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
 
-//     const session = await stripe.checkout.sessions.create({
-//       success_url: `${req.protocol}://${req.get(
-//         "host"
-//       )}/mycourses?courseId=${courseId}`,
-//       cancel_url: `${req.protocol}://${req.get("host")}/courses/${course._id}`,
-//       customer_email: req.user?.email,
-//       client_reference_id: courseId,
-//       line_items: [
-//         {
-//           price_data: {
-//             currency: "etb",
-//             product_data: {
-//               name: course.title,
-//               images: [`${course.coverImage}`],
-//             },
-//             unit_amount: course.price * 100,
-//           },
-//           quantity: 1,
-//         },
-//       ],
-//     });
+export const getCheckoutSession = catchAsync(async (req, res, next) => {
+  const { courseId } = req.params;
+  const { email } = req.query as { email: string };
 
-//     res.status(200).json({
-//       status: "success",
-//       session,
-//     });
-//   }
-// );
+  console.log("getCheckoutSession called with courseId:", courseId);
 
-export const createEnrolledCourse = catchAsync(async (req, res, next) => {
-  const userId = req.query.userId as string;
-  const user = await User.findById(userId);
-  if (!user) {
-    return next(new AppError("User not found", 404));
+  if (!courseId) {
+    return next(new AppError("Course ID is required", 400));
   }
-  const { courseId } = req.query;
-  await EnrolmentCourse.create({
+
+  const course = await Course.findById(courseId);
+  if (!course) {
+    return next(new AppError("No course found with that ID", 404));
+  }
+
+  const user = await User.findOne({ email: email });
+
+  if (!user) {
+    return next(new AppError("User not found", 404)); // Handle case where user is not found
+  }
+
+  const alreadyEnrolled = await EnrolmentCourse.findOne({
+    user: user._id,
     course: courseId,
-    user: user?._id,
   });
 
-  res.redirect(`${req.protocol}://${req.get("host")}/mycourses`);
+  if (alreadyEnrolled) {
+    return next(new AppError("You are already enrolled in this course", 400));
+  }
+
+  const session = await stripe.checkout.sessions.create({
+    payment_method_types: ["card"],
+    mode: "payment",
+    success_url: `${process.env.NEXT_PUBLIC_API_URL}/mycourse`,
+    cancel_url: `${process.env.NEXT_PUBLIC_API_URL}/course/${course._id}`,
+    customer_email: user.email,
+    client_reference_id: courseId,
+    line_items: [
+      {
+        price_data: {
+          currency: "etb",
+          product_data: {
+            name: course.title,
+            images: [course.coverImage],
+          },
+          unit_amount: course.price * 100,
+        },
+        quantity: 1,
+      },
+    ],
+  });
+
+  res.status(200).json({
+    status: "success",
+    session,
+  });
 });
 
 export const getEnrolledCourses = catchAsync(async (req, res, next) => {
@@ -93,6 +88,8 @@ export const getEnrolledCourses = catchAsync(async (req, res, next) => {
 export const getMyEnrolledCourse = catchAsync(async (req, res, next) => {
   const { courseId } = req.params;
   const { userId } = req.query;
+  console.log("getMyEnrolledCourse called with courseId:", courseId);
+
   const enrolledCourse = await EnrolmentCourse.findOne({
     user: userId,
     course: courseId,

@@ -1,5 +1,5 @@
 import express from "express";
-// import { getCheckoutSession } from "../Controller/enrollmentController.js";
+import { getCheckoutSession } from "../Controller/enrollmentController.js";
 const router = express.Router();
-// router.post("/checkout-session/:courseId", getCheckoutSession);
+router.get("/create-checkout-session/:courseId", getCheckoutSession);
 export default router;

@@ -7,7 +7,13 @@ interface pageProps {
 export default async function Page({ params }: pageProps) {
   const { courseId } = await params;
   const session = await auth();
-  if (!session?.user.email) return;
+  const isAiuthenticated = !!session?.user;
 
-  return <PageDetails courseId={courseId} email={session?.user.email} />;
+  return (
+    <PageDetails
+      courseId={courseId}
+      email={session?.user.email || ""}
+      isAiuthenticated={isAiuthenticated}
+    />
+  );
 }
