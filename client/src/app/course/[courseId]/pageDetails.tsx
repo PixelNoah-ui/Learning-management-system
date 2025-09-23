@@ -11,18 +11,18 @@ import { useRouter } from "next/navigation";
 export default function PageDetails({
   courseId,
   email,
-  isAiuthenticated,
+  isAuthenticated,
 }: {
   courseId: string;
   email: string;
-  isAiuthenticated: boolean;
+  isAuthenticated: boolean;
 }) {
   const { data, isLoading } = useGetCourse(courseId);
   const { checkout, isPending } = useCheckoutSession(courseId, email);
 
   const router = useRouter();
   function handleClick() {
-    if (!isAiuthenticated) {
+    if (!isAuthenticated) {
       return router.push("/signup");
     }
     checkout();
@@ -38,7 +38,7 @@ export default function PageDetails({
         >
           <div className="relative aspect-[16/9] w-full">
             <Image
-              src={data?.course?.coverImage || ""}
+              src={data?.course?.coverImage || "/coverImage.webp"}
               alt={data?.course?.title || "cover banner"}
               fill
               className="object-cover"

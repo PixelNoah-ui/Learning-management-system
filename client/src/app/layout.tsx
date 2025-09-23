@@ -4,7 +4,7 @@ import "./globals.css";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import Providers from "./Provider";
-import { Toaster } from "sonner";
+import { Toaster } from "react-hot-toast";
 
 const tinos = Tinos({
   subsets: ["latin"],
@@ -34,7 +34,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </Providers>
-        <Toaster richColors />
+        <Toaster position="top-right" reverseOrder={false} />
       </body>
     </html>
   );

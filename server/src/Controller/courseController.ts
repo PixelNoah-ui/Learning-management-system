@@ -132,6 +132,8 @@ export const getCourses = catchAsync(async (req, res, next) => {
     req.query.category = [req.query.category];
   }
 
+  
+
   const baseQuery = Course.find();
   const apiFeature = new ApiFeature(baseQuery, req.query)
     .filter()

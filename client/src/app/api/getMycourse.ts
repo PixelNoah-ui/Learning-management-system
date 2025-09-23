@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { fetchWithAuth } from "@/lib/fetchwithAuth";
 import { courseType } from "@/type/courseType";
 interface EnrolledCourseType {
   _id: string;
@@ -8,7 +9,7 @@ interface EnrolledCourseType {
 }
 export default async function getMycourse(): Promise<EnrolledCourseType[]> {
   const session = await auth();
-  const response = await fetch(
+  const response = await fetchWithAuth(
     `${process.env.NEXT_PUBLIC_API_URL}/courses/mycourse?userId=${session?.user?.id}`
   );
   if (!response.ok) {

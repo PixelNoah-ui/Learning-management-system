@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       "img.youtube.com",
       "lh3.googleusercontent.com",
       "avatars.githubusercontent.com",
+      "tse1.mm.bing.net",
+      "tse2.mm.bing.net",
+      "yt3.googleusercontent.com",
+      "tse4.mm.bing.net",
     ],
   },
 };

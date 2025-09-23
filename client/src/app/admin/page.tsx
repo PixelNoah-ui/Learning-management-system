@@ -20,6 +20,7 @@ export default async function Page({ searchParams }: pageProps) {
   if (!session || session.user.role !== "admin") {
     redirect("/unauthorized");
   }
+  console.log("session", session);
   const { page } = searchParams;
   return (
     <div className="max-w-7xl mx-auto px-2 space-y-8 py-6">

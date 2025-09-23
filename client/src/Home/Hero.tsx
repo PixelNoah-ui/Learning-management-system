@@ -1,95 +1,82 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  ArrowRightIcon,
-  BookOpenText,
-  GraduationCap,
-  Library,
-} from "lucide-react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+
+const backgrounds = [
+  {
+    title: "Learn Anytime, Anywhere",
+    description:
+      "Discover a flexible learning experience that fits perfectly into your busy schedule. Whether at home, work, or on the go, your growth is always within reach.",
+    image: "/home.png",
+  },
+  {
+    title: "Master In-Demand Skills",
+    description:
+      "From technology to creative fields, explore courses designed by industry leaders and stay ahead in today’s fast-paced world with skills that truly matter.",
+    image: "/home2.png",
+  },
+  {
+    title: "Join Expert-Led Online Courses",
+    description:
+      "Engage with passionate instructors, join a thriving learning community, and unlock opportunities to apply your knowledge in real-world projects.",
+    image: "/about.avif",
+  },
+];
 
 export default function Hero() {
-  const HomeCardContent = [
-    {
-      title: "BEST INDUSTRY LEADERS",
-      icon: <GraduationCap size={50} className="text-primary" />,
-    },
-    {
-      title: "LEARN COURSES ONLINE",
-      icon: <BookOpenText size={50} className="text-primary" />,
-    },
-    {
-      title: "BOOK LIBRARY & STORE",
-      icon: <Library size={50} className="text-primary" />,
-    },
-  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
+    }, 6000); // smoother pacing, change every 6s
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
-      className="relative  py-16 h-fit bg-cover bg-center"
-      style={{ backgroundImage: "url('/home.avif')" }}
+      className="relative h-[70vh] bg-cover bg-center py-20 transition-all duration-700 ease-in-out"
+      style={{ backgroundImage: `url('${backgrounds[currentIndex].image}')` }}
       aria-label="Hero Section"
     >
-      <div className="absolute inset-0 bg-black/10" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
 
-      <motion.div className="relative items-center md:items-start z-10 max-w-7xl mx-auto h-full flex flex-col  justify-center space-y-4 px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="space-y-3 max-w-2xl text-white"
-        >
-          <h1 className="gap-3 text-3xl sm:text-4xl md:text-5xl font-bold">
-            Learn Anything, Anytime from{" "}
-            <span className="text-primary">PixelNoah</span>
-          </h1>
-          <p className="text-lg md:text-xl">
-            Master in-demand skills with expert-led online courses. Learn at
-            your own pace, anytime from anywhere.
-          </p>
-        </motion.div>
+      <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center space-y-6 px-6 text-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -40 }}
+            transition={{ duration: 0.9, ease: "easeInOut" }}
+            className="space-y-4"
+          >
+            <h1 className="text-3xl leading-tight font-extrabold text-white sm:text-4xl md:text-6xl">
+              {backgrounds[currentIndex].title}
+            </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <Button className="px-12 py-5 text-background rounded-full" asChild>
-            <Link href="/courses">Get Started</Link>
-          </Button>
-        </motion.div>
+            <p className="mx-auto max-w-2xl text-lg text-gray-200 md:text-xl">
+              {backgrounds[currentIndex].description}
+            </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="flex gap-8  justify-center md:sm:justify-start  flex-wrap mt-12"
-        >
-          {HomeCardContent.map((content, index) => (
-            <motion.ul
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 + index * 0.2, ease: "easeOut" }}
-              key={index}
-              className="bg-black/60 py-4  px-6 md:py-8 text-white"
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
             >
-              <li className="flex gap-3">
-                <div>{content.icon}</div>
-                <div className="flex flex-col gap-4 items-start">
-                  <h1 className="uppercase md:text-xl font-medium">
-                    {content.title}
-                  </h1>
-                  <span className="flex items-center cursor-pointer text-primary gap-1 text-xs md:text-base hover:gap-2 transition-all transform">
-                    READ MORE <ArrowRightIcon />
-                  </span>
-                </div>
-              </li>
-            </motion.ul>
-          ))}
-        </motion.div>
-      </motion.div>
+              <Button
+                className="text-background rounded-full px-12 py-5 shadow-lg transition-transform hover:scale-105"
+                asChild
+              >
+                <Link href="/courses">Get Started</Link>
+              </Button>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }

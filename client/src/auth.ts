@@ -21,6 +21,9 @@ export const {
       clientSecret: process.env.AUTH_GITHUB_SECRET,
     }),
   ],
+  session: {
+    strategy: "jwt",
+  },
   callbacks: {
     authorized: ({ auth }) => {
       return !!auth?.user;
@@ -63,7 +66,16 @@ export const {
         return false;
       }
     },
-    async session({ session }) {
+    jwt({ account, token }) {
+      console.log("Account", account);
+      if (account && account.id_token) {
+        return { ...token, accessToken: account.id_token };
+      }
+      return token;
+    },
+
+    async session({ session, token }) {
+      session.accessToken = token.accessToken;
       const data = await getUser(session.user.email);
       if (data) {
         session.user.id = data._id;

@@ -1,7 +1,7 @@
 import sendEmail from "@/app/api/sendEmail";
 import { ContactFormValues } from "@/app/contact/page";
 import { useMutation } from "@tanstack/react-query";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 
 export const useSendEmail = () => {
   const { mutate, isPending } = useMutation({
