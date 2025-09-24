@@ -1,6 +1,6 @@
 import mongoose, { Model } from "mongoose";
 
-export const instructorShema = new mongoose.Schema({
+const instructorShema = new mongoose.Schema({
   name: {
     type: String,
     required: [true, "instructor name is required"],

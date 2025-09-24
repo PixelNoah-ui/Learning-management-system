@@ -2,6 +2,8 @@ import FeatureCourse from "@/Home/FeatureCourse";
 import Hero from "../Home/Hero";
 import HowItWorks from "@/Home/HowItWorks";
 import Instructors from "@/Home/Instructors";
+import Testimonial from "@/Home/Testimonial";
+import CallToAction from "@/Home/CallToAction";
 
 export default function Page() {
   return (
@@ -10,6 +12,8 @@ export default function Page() {
       <FeatureCourse />
       <HowItWorks />
       <Instructors />
+      <Testimonial />
+      <CallToAction />s
     </div>
   );
 }

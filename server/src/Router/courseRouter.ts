@@ -12,13 +12,12 @@ import {
   getEnrolledCourses,
   getMyEnrolledCourse,
 } from "../Controller/enrollmentController.js";
-import { protectRoutes } from "../Controller/authController.js";
 const router = express.Router();
 
 router
-  .get("/", protectRoutes, getCourses)
+  .get("/", getCourses)
   .get("/popular", getFeatureCourse)
-  .get("/myCourse", protectRoutes, getEnrolledCourses)
+  .get("/myCourse", getEnrolledCourses)
   .get("/myCourse/:courseId", getMyEnrolledCourse);
 router.get("/:courseId", getCourse);
 router

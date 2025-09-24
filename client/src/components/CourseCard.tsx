@@ -11,9 +11,9 @@ export default function CourseCard({ course }: pageProps) {
   return (
     <Link
       href={`/course/${course?._id}`}
-      className="border space-y-3 text-center hover:shadow-lg transition-shadow duration-300  overflow-hidden"
+      className="space-y-3 overflow-hidden border text-center transition-shadow duration-300 hover:shadow-lg"
     >
-      <div className="relative aspect-[16/9] w-full h-auto overflow-hidden">
+      <div className="relative aspect-[16/9] h-auto w-full overflow-hidden">
         <Image
           src={course?.coverImage || "/coverImage.webp"}
           alt={course?.title || "cover banner"}
@@ -24,20 +24,20 @@ export default function CourseCard({ course }: pageProps) {
         />
       </div>
 
-      <div className="px-5 py-6 space-y-2">
-        <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <Laptop2 className="w-4 h-4" />
+      <div className="space-y-2 px-5 py-6">
+        <p className="text-muted-foreground flex items-center justify-center gap-2 text-sm">
+          <Laptop2 className="h-4 w-4" />
           {course?.instructor.name}
         </p>
-        <h2 className="text-lg md:text-xl font-semibold">{course?.title}</h2>
+        <h2 className="text-lg font-semibold md:text-xl">{course?.title}</h2>
       </div>
 
-      <div className="flex items-center border-t px-5 py-4 justify-between text-sm">
+      <div className="flex items-center justify-between border-t px-5 py-4 text-sm">
         <div className="flex items-center gap-3">
           <Timer />
           <span>{course?.videoDetails.duration}</span>
         </div>
-        <span className="font-bold text-chart-2">
+        <span className="text-chart-2 font-bold">
           {new Intl.NumberFormat("en-ET", {
             style: "currency",
             currency: "ETB",

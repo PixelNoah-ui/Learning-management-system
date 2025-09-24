@@ -8,6 +8,7 @@ import emailRouter from "./Router/emailRouter.js";
 import userRouter from "./Router/userRouter.js";
 import enrollentRouter from "./Router/enrollentRouter.js";
 import instructorRouter from "./Router/instructorRouter.js";
+import testimonialRouter from "./Router/testimonialRouter.js";
 
 const app = express();
 app.use(express.json());
@@ -24,7 +25,8 @@ app.use("/api/v1/courses", courseRouter);
 app.use("/api/v1/contact", emailRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/enroll", enrollentRouter);
-app.use("/api/v1/instructor", instructorRouter);
+app.use("/api/v1/instructors", instructorRouter);
+app.use("/api/v1/testimonials", testimonialRouter);
 
 app.all("/{*any}", (req, res, next) => {
   res.status(404).json({

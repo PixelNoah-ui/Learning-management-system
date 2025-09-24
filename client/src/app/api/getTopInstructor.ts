@@ -12,7 +12,9 @@ export interface InstructorResponse {
 }
 
 export async function getTopInstructor(): Promise<InstructorResponse[]> {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/instructor`);
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/instructors`,
+  );
   if (!response.ok) {
     return [];
   }
