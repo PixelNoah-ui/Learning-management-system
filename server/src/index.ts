@@ -6,9 +6,9 @@ import { globalError } from "./utils/globalError.js";
 import courseRouter from "./Router/courseRouter.js";
 import emailRouter from "./Router/emailRouter.js";
 import userRouter from "./Router/userRouter.js";
-import enrollentRouter from "./Router/enrollentRouter.js";
 import instructorRouter from "./Router/instructorRouter.js";
 import testimonialRouter from "./Router/testimonialRouter.js";
+import PaymentRouter from "./Router/PaymentRouter.js";
 
 const app = express();
 app.use(express.json());
@@ -16,15 +16,14 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "http://localhost:3000",
-    credentials: true,
+    origin: "*", // allow all origins
   })
 );
 
 app.use("/api/v1/courses", courseRouter);
 app.use("/api/v1/contact", emailRouter);
 app.use("/api/v1/user", userRouter);
-app.use("/api/v1/enroll", enrollentRouter);
+app.use("/api/v1/payments", PaymentRouter);
 app.use("/api/v1/instructors", instructorRouter);
 app.use("/api/v1/testimonials", testimonialRouter);
 

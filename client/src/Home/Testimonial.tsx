@@ -7,7 +7,7 @@ export default async function Testimonial() {
   if (!testimonials.length) return;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-5 py-10">
+    <div className="mx-auto max-w-7xl space-y-16 px-5 py-10">
       <h1 className="text-center text-2xl font-bold md:text-3xl lg:text-4xl">
         What our <span className="text-primary">students say&apos;s</span>
       </h1>
@@ -24,7 +24,7 @@ export default async function Testimonial() {
               <Image src={testimonial.image} alt={testimonial.name} fill />
             </div>
             <p className="text-muted-foreground text-center text-lg italic">
-              "{testimonial.text}"
+              &quot;{testimonial.text}&quot;
             </p>
             <div className="text-center">
               <h1 className="text-lg font-bold">{testimonial.name}</h1>

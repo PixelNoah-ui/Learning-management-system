@@ -13,9 +13,14 @@ const enrolmentCourseSchema = new mongoose.Schema({
     type: Number,
     required: [true, "Course price is required"],
   },
+  tx_ref: String,
   enrolmentDate: {
     type: Date,
     default: Date.now(),
+  },
+  status: {
+    type: String,
+    default: "pending",
   },
 });
 

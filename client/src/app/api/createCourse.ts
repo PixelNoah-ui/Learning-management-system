@@ -1,6 +1,7 @@
 import { courseType } from "@/type/courseType";
+import { FormData } from "../admin/course/create/page";
 
-export async function createCourse(data: courseType): Promise<courseType> {
+export async function createCourse(data: FormData): Promise<courseType> {
   const response = await fetch(
     `${process.env.NEXTAUTH_URL}/courses/create-course`,
     {
@@ -9,7 +10,7 @@ export async function createCourse(data: courseType): Promise<courseType> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(data),
-    }
+    },
   );
 
   if (!response.ok) {

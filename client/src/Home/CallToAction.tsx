@@ -1,7 +1,9 @@
+import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export default function CallToAction() {
+export default async function CallToAction() {
+  const session = await auth();
   return (
     <section className="mx-auto max-w-7xl px-5 py-10">
       <div className="text-center">
@@ -18,9 +20,11 @@ export default function CallToAction() {
         <Button variant="outline" asChild className="rounded-none px-5">
           <Link href="/courses">Browse Courses</Link>
         </Button>
-        <Button asChild className="rounded-none px-5">
-          <Link href="/signup"> Get Started</Link>
-        </Button>
+        {!session?.user && (
+          <Button asChild className="rounded-none px-5">
+            <Link href="/signup"> Get Started</Link>
+          </Button>
+        )}
       </div>
     </section>
   );

@@ -6,10 +6,18 @@ import Account from "../Model/accountModel.js";
 
 export const signUp = catchAsync(async (req, res, next) => {
   const { name, email, profileImage } = req.body;
+  const first_name = name.split(" ")[0];
+  const last_name = name.split(" ")[1];
+  console.log(first_name, last_name);
   if (!email) {
     return next(new AppError("email is required", 401));
   }
-  const user = await User.create({ name, email, profileImage });
+  const user = await User.create({
+    first_name,
+    last_name,
+    email,
+    profileImage,
+  });
   res.status(200).json({
     status: "success",
     data: user,

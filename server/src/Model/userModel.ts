@@ -2,10 +2,8 @@ import mongoose, { Model, Types } from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    name: {
-      type: String,
-      trim: true,
-    },
+    first_name: { type: String, trim: true },
+    last_name: { type: String, trim: true },
     email: {
       type: String,
       unique: true,
@@ -28,7 +26,6 @@ const userSchema = new mongoose.Schema(
 
 type UserSchemaType = mongoose.InferSchemaType<typeof userSchema>;
 
-// 2️⃣ Then extend it to include _id
 export type Iuser = UserSchemaType & { _id: Types.ObjectId };
 const User: Model<Iuser> = mongoose.model<Iuser>("User", userSchema);
 export default User;

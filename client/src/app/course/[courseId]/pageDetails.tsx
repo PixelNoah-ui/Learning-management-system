@@ -30,10 +30,10 @@ export default function PageDetails({
 
   if (isLoading) return <Loading />;
   return (
-    <div className="max-w-7xl mx-auto px-6 space-y-7 md:px-10 py-12 ">
-      <div className="flex flex-col  lg:flex-row gap-8 lg:gap-12 border-b-2 pb-12 ">
+    <div className="mx-auto max-w-7xl space-y-7 px-6 py-12 md:px-10">
+      <div className="flex flex-col gap-8 border-b-2 pb-12 lg:flex-row lg:gap-12">
         <aside
-          className="md:sticky top-20 basis-2/5 sm:self-start w-full   border border-border shadow-lg bg-background"
+          className="border-border bg-background top-20 w-full basis-2/5 border shadow-lg sm:self-start md:sticky"
           style={{ minHeight: "fit-content" }}
         >
           <div className="relative aspect-[16/9] w-full">
@@ -49,7 +49,7 @@ export default function PageDetails({
             <h1 className="text-2xl font-extrabold tracking-tight">
               {data?.course?.title}
             </h1>
-            <div className="font-bold text-xl">
+            <div className="text-xl font-bold">
               {new Intl.NumberFormat("en-ET", {
                 style: "currency",
                 currency: "ETB",
@@ -57,17 +57,17 @@ export default function PageDetails({
               }).format(data?.course?.price || 0)}
             </div>
 
-            <div className="flex items-center text-lg font-medium text-muted-foreground gap-3">
-              <TimerIcon className="w-5 h-5" />{" "}
+            <div className="text-muted-foreground flex items-center gap-3 text-lg font-medium">
+              <TimerIcon className="h-5 w-5" />{" "}
               {data?.course?.videoDetails.duration}
             </div>
-            <div className="flex items-center gap-3 text-muted-foregroundfont-medium">
-              <BookOpenCheck className="w-5 h-5" /> 12 Lessons
+            <div className="text-muted-foregroundfont-medium flex items-center gap-3">
+              <BookOpenCheck className="h-5 w-5" /> 12 Lessons
             </div>
             <Button
               onClick={handleClick}
               disabled={isPending}
-              className="px-8 py-3 cursor-pointer rounded-full text-background font-bold flex items-center justify-center gap-2"
+              className="text-background flex cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3 font-bold"
             >
               {isPending ? (
                 <>
@@ -81,21 +81,21 @@ export default function PageDetails({
           </div>
         </aside>
 
-        <main className="flex flex-col space-y-10 basis-3/5 ">
+        <main className="flex basis-3/5 flex-col space-y-10">
           <section className="space-y-4">
-            <h2 className="font-bold text-3xl t lg:text-4xl tracking-wide">
+            <h2 className="t text-3xl font-bold tracking-wide lg:text-4xl">
               Course Description
             </h2>
-            <p className="text-lg max-w-prose  leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground max-w-prose text-lg leading-relaxed">
               {data?.course?.description}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="font-bold text-3xl lg:text-4xl tracking-wide">
+            <h2 className="text-3xl font-bold tracking-wide lg:text-4xl">
               Prerequisites
             </h2>
-            <div className="space-y-3 text-base text-muted-foreground leading-relaxed">
+            <div className="text-muted-foreground space-y-3 text-base leading-relaxed">
               {data?.course?.requirements.map((requirement, index) => (
                 <p key={index}>{requirement}</p>
               ))}
@@ -103,10 +103,10 @@ export default function PageDetails({
           </section>
 
           <section className="space-y-4">
-            <h2 className="font-bold text-3xl lg:text-4xl tracking-wide">
+            <h2 className="text-3xl font-bold tracking-wide lg:text-4xl">
               What You’ll Achieve by the End
             </h2>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2 text-base">
+            <ul className="text-muted-foreground list-inside list-disc space-y-2 text-base">
               {data?.course?.whatYouWillLearn.map((outCome, index) => (
                 <li key={index}>{outCome}</li>
               ))}
@@ -114,14 +114,16 @@ export default function PageDetails({
           </section>
         </main>
       </div>
-      <div className="space-y-5">
-        <h1 className="font-medium text-2xl md:text-3xl ">Related course</h1>
-        <div className="flex flex-col sm:grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {data?.relatedCourse?.map((relatedCourse) => (
-            <CourseCard course={relatedCourse} key={relatedCourse.slug} />
-          ))}
+      {data?.relatedCourse && (
+        <div className="space-y-5">
+          <h1 className="text-2xl font-medium md:text-3xl">Related course</h1>
+          <div className="flex grid-cols-1 flex-col gap-4 sm:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {data?.relatedCourse?.map((relatedCourse) => (
+              <CourseCard course={relatedCourse} key={relatedCourse.slug} />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

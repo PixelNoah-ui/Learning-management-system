@@ -12,31 +12,32 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
-import { File, Plus } from "lucide-react";
+import useCreateCourse from "@/hooks/useCreateCourse";
+import SpinnerMIni from "@/components/Spinnermini";
+import { Plus } from "lucide-react";
 
 export default function CreateCourse() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10 space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
       <div className="space-y-6 text-center">
-        <h1 className="text-3xl font-bold text-primary">Create Course</h1>
+        <h1 className="text-primary text-3xl font-bold">Create Course</h1>
         <div className="flex items-center justify-center gap-4">
           <div className="relative flex flex-col items-center">
-            <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center">
+            <div className="bg-primary flex h-12 w-12 items-center justify-center rounded-full">
               <span className="text-background font-semibold">1</span>
             </div>
-            <span className="absolute -bottom-6 text-sm text-muted-foreground">
+            <span className="text-muted-foreground absolute -bottom-6 text-sm">
               Course
             </span>
           </div>
-          <div className="h-[3px] w-16 sm:w-32 bg-primary rounded" />
+          <div className="bg-primary h-[3px] w-16 rounded sm:w-32" />
           <div className="relative flex flex-col items-center">
-            <div className="h-12 w-12 rounded-full bg-border flex items-center justify-center">
-              <span className="text-xl text-muted-foreground font-semibold">
+            <div className="bg-border flex h-12 w-12 items-center justify-center rounded-full">
+              <span className="text-muted-foreground text-xl font-semibold">
                 2
               </span>
             </div>
-            <span className="absolute -bottom-6 text-sm text-muted-foreground">
+            <span className="text-muted-foreground absolute -bottom-6 text-sm">
               Module
             </span>
           </div>
@@ -50,7 +51,7 @@ export default function CreateCourse() {
   );
 }
 
-type FormData = {
+export type FormData = {
   title: string;
   description: string;
   slug: string;
@@ -62,11 +63,11 @@ type FormData = {
   language?: string;
   coverImage?: FileList;
   price?: number;
-  requirements?: string[];
+  requirements: string[];
 };
 
 function CreateCourseForm() {
-  const router = useRouter();
+  const { mutateCourse, isPending } = useCreateCourse();
   const {
     register,
     control,
@@ -76,10 +77,7 @@ function CreateCourseForm() {
     mode: "onChange",
   });
 
-  const { fields, append, remove } = useFieldArray<
-    FormData,
-    "whatYouWillLearn"
-  >({
+  const { fields, append, remove } = useFieldArray<FormData>({
     control,
     name: "whatYouWillLearn",
   });
@@ -88,33 +86,13 @@ function CreateCourseForm() {
     fields: requirementFields,
     append: appendRequirement,
     remove: removeRequirement,
-  } = useFieldArray<FormData, "requirements">({
+  } = useFieldArray<FormData>({
     control,
     name: "requirements",
   });
 
   function onSubmit(data: FormData) {
-    const formData = new FormData();
-    Object.keys(data).forEach((key) => {
-      const value = data[key as keyof FormData];
-
-      if (Array.isArray(value)) {
-        value.forEach((item) => formData.append(key, item));
-      } else if (
-        key === "coverImage" &&
-        value instanceof FileList &&
-        value.length > 0
-      ) {
-        // Append the name of the file instead of the file itself
-        const file = value[0]; // Get the first file
-        formData.append("coverImage", file.name); // Append the file name
-      } else if (typeof value === "string" || typeof value === "number") {
-        // Append only strings and numbers
-        formData.append(key, value.toString()); // Convert number to string
-      }
-    });
-    console.log("Form Data Entries:", formData);
-    router.push("/admin/course/25325/modules");
+    mutateCourse(data);
   }
 
   return (
@@ -127,7 +105,7 @@ function CreateCourseForm() {
           {...register("title", { required: "Title is required" })}
         />
         {errors.title && (
-          <p className="text-sm text-destructive">{errors.title.message}</p>
+          <p className="text-destructive text-sm">{errors.title.message}</p>
         )}
       </div>
 
@@ -146,11 +124,11 @@ function CreateCourseForm() {
           })}
         />
         {errors.slug && (
-          <p className="text-sm text-destructive">{errors.slug.message}</p>
+          <p className="text-destructive text-sm">{errors.slug.message}</p>
         )}
       </div>
-      <div className="flex items-center w-full  flex-col md:flex-row gap-4">
-        <div className="space-y-2.5 basis-2/4">
+      <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
+        <div className="w-full basis-2/4 space-y-2.5">
           <Label>Category</Label>
           <Controller
             name="category"
@@ -161,7 +139,7 @@ function CreateCourseForm() {
                 onValueChange={(value) => field.onChange(value)}
                 value={field.value}
               >
-                <SelectTrigger className="rounded-none max-w-72 w-full">
+                <SelectTrigger className="w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Select Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -183,7 +161,7 @@ function CreateCourseForm() {
             </p>
           )}
         </div>
-        <div className="space-y-2.5 basis-2/4 ">
+        <div className="w-full basis-2/4 space-y-2.5">
           <Label>Is this course popular?</Label>
           <Controller
             name="isPopular"
@@ -194,7 +172,7 @@ function CreateCourseForm() {
                 onValueChange={(value) => field.onChange(value)}
                 value={field.value}
               >
-                <SelectTrigger className="rounded-none max-w-72 w-full mt-2">
+                <SelectTrigger className="mt-2 w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Is this course popular?" />
                   <SelectContent>
                     <SelectItem value="true">Yes</SelectItem>
@@ -205,15 +183,15 @@ function CreateCourseForm() {
             )}
           />
           {errors.isPopular && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {errors.isPopular.message}
             </p>
           )}
         </div>
       </div>
-      <div className="flex items-center w-full  flex-col md:flex-row gap-4">
+      <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
         {" "}
-        <div className="space-y-2.5 basis-2/6">
+        <div className="w-full basis-2/6 space-y-2.5">
           <Label>Language</Label>
           <Controller
             name="language"
@@ -224,7 +202,7 @@ function CreateCourseForm() {
                 onValueChange={(value) => field.onChange(value)}
                 value={field.value}
               >
-                <SelectTrigger className="rounded-none max-w-72 w-full">
+                <SelectTrigger className="w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Select Language" />
                 </SelectTrigger>
                 <SelectContent>
@@ -238,42 +216,34 @@ function CreateCourseForm() {
             )}
           />
           {errors.language && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {errors.language.message}
             </p>
           )}
         </div>
-        <div className="space-y-2.5 basis-2/6">
+        <div className="w-full basis-2/6 space-y-2.5">
           <Label>CoverImags</Label>
           <div className="flex items-center gap-2">
-            <File />
             <Input
-              type="file"
-              accept="image/*"
-              className="rounded-none cursor-pointer"
+              type="text"
+              placeholder="Insert coverimage Link"
               {...register("coverImage", {
                 required: "Cover image is required",
-                validate: (value) => {
-                  if (value?.length === 0) return "Please select an image";
-                  const file = value?.[0];
-                  if (!file?.type.startsWith("image/")) {
-                    return "Selected file must be an image";
-                  }
-                  if (file.size > 5 * 1024 * 1024) {
-                    return "Image size should not exceed 5MB";
-                  }
-                  return true;
+                pattern: {
+                  value: /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp|svg))$/i,
+                  message:
+                    "Enter a valid image URL (png, jpg, jpeg, gif, webp, svg)",
                 },
               })}
             />
           </div>
           {errors.coverImage && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {errors.coverImage.message}
             </p>
           )}
         </div>
-        <div className="space-y-2.5 basis-2/6 ">
+        <div className="w-full basis-2/6 space-y-2.5">
           <Label>Price</Label>
           <Input
             type="number"
@@ -292,7 +262,7 @@ function CreateCourseForm() {
             })}
           />
           {errors.price && (
-            <p className="text-sm text-destructive">{errors.price.message}</p>
+            <p className="text-destructive text-sm">{errors.price.message}</p>
           )}
         </div>
       </div>
@@ -311,13 +281,13 @@ function CreateCourseForm() {
           })}
         />
         {errors.description && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {errors.description.message}
           </p>
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-6">
+      <div className="flex flex-col gap-6 sm:flex-row">
         <div className="flex-1 space-y-1.5">
           <Label>Level</Label>
           <Controller
@@ -329,7 +299,7 @@ function CreateCourseForm() {
                 onValueChange={(value) => field.onChange(value)}
                 value={field.value}
               >
-                <SelectTrigger className="rounded-none  w-full">
+                <SelectTrigger className="w-full rounded-none">
                   <SelectValue placeholder="Select the course level" />
                 </SelectTrigger>
                 <SelectContent>
@@ -344,7 +314,7 @@ function CreateCourseForm() {
             )}
           />
           {errors.level && (
-            <p className="text-sm text-destructive">{errors.level.message}</p>
+            <p className="text-destructive text-sm">{errors.level.message}</p>
           )}
         </div>
         <div className="flex-1 space-y-1.5">
@@ -361,20 +331,20 @@ function CreateCourseForm() {
             })}
           />
           {errors.videoUrl && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {errors.videoUrl.message}
             </p>
           )}
         </div>
       </div>
 
-      <div className="space-y-2 ">
+      <div className="space-y-2">
         <Label>What You Will Learn in this Course</Label>
         {fields.map((field, index) => (
-          <div key={field.id} className="flex items-center ">
+          <div key={field.id} className="flex items-center">
             <Input
               placeholder="Enter learning outcome..."
-              className="rounded-none flex-grow"
+              className="flex-grow rounded-none"
               {...register(`whatYouWillLearn.${index}`, {
                 required: "This outcome cannot be empty",
                 minLength: {
@@ -405,7 +375,7 @@ function CreateCourseForm() {
           + Add whatYouWillLearn.
         </Button>
         {errors.whatYouWillLearn && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {errors.whatYouWillLearn.message ||
               "Please fill all whatYouWillLearn"}
           </p>
@@ -447,7 +417,7 @@ function CreateCourseForm() {
           <Plus /> Add Requirement
         </Button>
         {errors.requirements && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {errors.requirements.message}
           </p>
         )}
@@ -455,10 +425,10 @@ function CreateCourseForm() {
       <div className="flex justify-end">
         <Button
           type="submit"
-          className="rounded-none cursor-pointer font-medium md:w-auto"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-none font-medium md:w-auto"
           disabled={isSubmitting || !isValid}
         >
-          Continue to Modules
+          {isPending ? <SpinnerMIni /> : "Continue to Module"}
         </Button>
       </div>
     </form>
