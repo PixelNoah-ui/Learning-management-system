@@ -2,7 +2,7 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import {
   Select,
   SelectContent,
@@ -15,6 +15,21 @@ import { Button } from "@/components/ui/button";
 import useCreateCourse from "@/hooks/useCreateCourse";
 import SpinnerMIni from "@/components/Spinnermini";
 import { Plus } from "lucide-react";
+
+export type FormData = {
+  title: string;
+  description: string;
+  slug: string;
+  category: string;
+  level: string;
+  videoUrl: string;
+  whatYouWillLearn: string[];
+  isPopular?: "true" | "false";
+  language?: string;
+  coverImage?: string;
+  price?: number;
+  requirements: string[];
+};
 
 export default function CreateCourse() {
   return (
@@ -51,45 +66,40 @@ export default function CreateCourse() {
   );
 }
 
-export type FormData = {
-  title: string;
-  description: string;
-  slug: string;
-  category: string;
-  level: string;
-  videoUrl: string;
-  whatYouWillLearn: string[];
-  isPopular?: "true" | "false";
-  language?: string;
-  coverImage?: FileList;
-  price?: number;
-  requirements: string[];
-};
-
 function CreateCourseForm() {
   const { mutateCourse, isPending } = useCreateCourse();
   const {
     register,
     control,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors, isSubmitting, isValid },
   } = useForm<FormData>({
     mode: "onChange",
+    defaultValues: {
+      whatYouWillLearn: [""],
+      requirements: [""],
+    },
   });
 
-  const { fields, append, remove } = useFieldArray<FormData>({
-    control,
-    name: "whatYouWillLearn",
-  });
+  const whatYouWillLearn = watch("whatYouWillLearn");
+  const requirements = watch("requirements");
 
-  const {
-    fields: requirementFields,
-    append: appendRequirement,
-    remove: removeRequirement,
-  } = useFieldArray<FormData>({
-    control,
-    name: "requirements",
-  });
+  const addOutcome = () =>
+    setValue("whatYouWillLearn", [...whatYouWillLearn, ""]);
+  const removeOutcome = (i: number) =>
+    setValue(
+      "whatYouWillLearn",
+      whatYouWillLearn.filter((_, idx) => idx !== i),
+    );
+
+  const addRequirement = () => setValue("requirements", [...requirements, ""]);
+  const removeRequirement = (i: number) =>
+    setValue(
+      "requirements",
+      requirements.filter((_, idx) => idx !== i),
+    );
 
   function onSubmit(data: FormData) {
     mutateCourse(data);
@@ -127,6 +137,7 @@ function CreateCourseForm() {
           <p className="text-destructive text-sm">{errors.slug.message}</p>
         )}
       </div>
+
       <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
         <div className="w-full basis-2/4 space-y-2.5">
           <Label>Category</Label>
@@ -135,10 +146,7 @@ function CreateCourseForm() {
             control={control}
             rules={{ required: "Course category is required" }}
             render={({ field }) => (
-              <Select
-                onValueChange={(value) => field.onChange(value)}
-                value={field.value}
-              >
+              <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger className="w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Select Category" />
                 </SelectTrigger>
@@ -161,6 +169,7 @@ function CreateCourseForm() {
             </p>
           )}
         </div>
+
         <div className="w-full basis-2/4 space-y-2.5">
           <Label>Is this course popular?</Label>
           <Controller
@@ -168,17 +177,14 @@ function CreateCourseForm() {
             control={control}
             rules={{ required: "This field is required" }}
             render={({ field }) => (
-              <Select
-                onValueChange={(value) => field.onChange(value)}
-                value={field.value}
-              >
+              <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger className="mt-2 w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Is this course popular?" />
-                  <SelectContent>
-                    <SelectItem value="true">Yes</SelectItem>
-                    <SelectItem value="false">No</SelectItem>
-                  </SelectContent>
                 </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="true">Yes</SelectItem>
+                  <SelectItem value="false">No</SelectItem>
+                </SelectContent>
               </Select>
             )}
           />
@@ -189,8 +195,8 @@ function CreateCourseForm() {
           )}
         </div>
       </div>
+
       <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
-        {" "}
         <div className="w-full basis-2/6 space-y-2.5">
           <Label>Language</Label>
           <Controller
@@ -198,10 +204,7 @@ function CreateCourseForm() {
             control={control}
             rules={{ required: "Language is required" }}
             render={({ field }) => (
-              <Select
-                onValueChange={(value) => field.onChange(value)}
-                value={field.value}
-              >
+              <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger className="w-full max-w-72 rounded-none">
                   <SelectValue placeholder="Select Language" />
                 </SelectTrigger>
@@ -221,28 +224,27 @@ function CreateCourseForm() {
             </p>
           )}
         </div>
+
         <div className="w-full basis-2/6 space-y-2.5">
-          <Label>CoverImags</Label>
-          <div className="flex items-center gap-2">
-            <Input
-              type="text"
-              placeholder="Insert coverimage Link"
-              {...register("coverImage", {
-                required: "Cover image is required",
-                pattern: {
-                  value: /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp|svg))$/i,
-                  message:
-                    "Enter a valid image URL (png, jpg, jpeg, gif, webp, svg)",
-                },
-              })}
-            />
-          </div>
+          <Label>Cover Image</Label>
+          <Input
+            type="text"
+            placeholder="Insert cover image link"
+            {...register("coverImage", {
+              required: "Cover image is required",
+              pattern: {
+                value: /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp|svg))$/i,
+                message: "Enter a valid image URL",
+              },
+            })}
+          />
           {errors.coverImage && (
             <p className="text-destructive text-sm">
               {errors.coverImage.message}
             </p>
           )}
         </div>
+
         <div className="w-full basis-2/6 space-y-2.5">
           <Label>Price</Label>
           <Input
@@ -251,14 +253,8 @@ function CreateCourseForm() {
             className="rounded-none"
             {...register("price", {
               required: "Price is required",
-              min: {
-                value: 0,
-                message: "Price cannot be negative",
-              },
-              max: {
-                value: 3000,
-                message: "Price cannot exceed $1000",
-              },
+              min: { value: 0, message: "Price cannot be negative" },
+              max: { value: 3000, message: "Price cannot exceed $3000" },
             })}
           />
           {errors.price && (
@@ -266,6 +262,7 @@ function CreateCourseForm() {
           )}
         </div>
       </div>
+
       <div className="space-y-1.5">
         <Label>Description</Label>
         <Textarea
@@ -295,10 +292,7 @@ function CreateCourseForm() {
             control={control}
             rules={{ required: "Course level required" }}
             render={({ field }) => (
-              <Select
-                onValueChange={(value) => field.onChange(value)}
-                value={field.value}
-              >
+              <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger className="w-full rounded-none">
                   <SelectValue placeholder="Select the course level" />
                 </SelectTrigger>
@@ -317,6 +311,7 @@ function CreateCourseForm() {
             <p className="text-destructive text-sm">{errors.level.message}</p>
           )}
         </div>
+
         <div className="flex-1 space-y-1.5">
           <Label>Video URL</Label>
           <Input
@@ -340,8 +335,8 @@ function CreateCourseForm() {
 
       <div className="space-y-2">
         <Label>What You Will Learn in this Course</Label>
-        {fields.map((field, index) => (
-          <div key={field.id} className="flex items-center">
+        {whatYouWillLearn.map((_, index) => (
+          <div key={index} className="flex items-center gap-2">
             <Input
               placeholder="Enter learning outcome..."
               className="flex-grow rounded-none"
@@ -349,16 +344,15 @@ function CreateCourseForm() {
                 required: "This outcome cannot be empty",
                 minLength: {
                   value: 10,
-                  message:
-                    "whatYouWillLearn should be at least 10 characters long",
+                  message: "Must be at least 10 characters long",
                 },
               })}
             />
-            {fields.length > 1 && (
+            {whatYouWillLearn.length > 1 && (
               <Button
                 type="button"
                 variant="destructive"
-                onClick={() => remove(index)}
+                onClick={() => removeOutcome(index)}
                 className="rounded-none"
               >
                 Remove
@@ -370,38 +364,33 @@ function CreateCourseForm() {
           type="button"
           variant="outline"
           className="rounded-none"
-          onClick={() => append("")}
+          onClick={addOutcome}
         >
-          + Add whatYouWillLearn.
+          <Plus /> Add whatYouWillLearn
         </Button>
-        {errors.whatYouWillLearn && (
-          <p className="text-destructive text-sm">
-            {errors.whatYouWillLearn.message ||
-              "Please fill all whatYouWillLearn"}
-          </p>
-        )}
       </div>
+
       <div className="space-y-2.5">
-        <Label>Requirement for this course</Label>
-        {requirementFields.map((fields, index) => (
-          <div key={fields.id} className="flex items-center gap-0">
+        <Label>Requirements</Label>
+        {requirements.map((_, index) => (
+          <div key={index} className="flex items-center gap-2">
             <Input
-              placeholder="Enter course requirements"
+              placeholder="Enter course requirement"
               className="rounded-none"
               {...register(`requirements.${index}`, {
                 required: "This field is required",
                 minLength: {
                   value: 20,
-                  message: "Requirement should be at least 20 character long",
+                  message: "Requirement should be at least 20 characters long",
                 },
               })}
             />
-            {requirementFields.length > 1 && (
+            {requirements.length > 1 && (
               <Button
-                className="rounded-none"
                 type="button"
                 variant="destructive"
                 onClick={() => removeRequirement(index)}
+                className="rounded-none"
               >
                 Remove
               </Button>
@@ -412,16 +401,12 @@ function CreateCourseForm() {
           className="rounded-none"
           variant="outline"
           type="button"
-          onClick={() => appendRequirement("")}
+          onClick={addRequirement}
         >
           <Plus /> Add Requirement
         </Button>
-        {errors.requirements && (
-          <p className="text-destructive text-sm">
-            {errors.requirements.message}
-          </p>
-        )}
       </div>
+
       <div className="flex justify-end">
         <Button
           type="submit"

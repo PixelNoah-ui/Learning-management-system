@@ -7,7 +7,7 @@ import ProfileDownMenu from "@/components/ProfileDownMenu";
 
 export default async function NavBar() {
   const session = await auth();
-  console.log(session?.user);
+
   return (
     <nav className="spc bg-background sticky top-0 z-30 w-full px-8 py-3 shadow-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-5">

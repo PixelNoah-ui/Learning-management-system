@@ -1,4 +1,3 @@
-import CourseCard from "@/components/CourseCard";
 import {
   Select,
   SelectContent,
@@ -16,8 +15,8 @@ export default async function MyCoursePage() {
   const courses = await getMycourse();
   if (courses.length === 0) {
     return (
-      <div className="max-w-3xl mx-auto flex flex-col items-center justify-center h-[60vh] text-center space-y-4">
-        <BookOpen className="w-16 h-16 text-muted-foreground" />
+      <div className="mx-auto flex h-[60vh] max-w-3xl flex-col items-center justify-center space-y-4 text-center">
+        <BookOpen className="text-muted-foreground h-16 w-16" />
         <h2 className="text-2xl font-semibold">No Courses Enrolled</h2>
         <p className="text-muted-foreground">
           You haven’t enrolled in any courses yet. Explore our courses and start
@@ -30,9 +29,9 @@ export default async function MyCoursePage() {
     );
   }
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-7">
+    <div className="mx-auto max-w-7xl space-y-7 px-4 py-8">
       <div className="flex flex-col items-center">
-        <h1 className="font-bold lg:text-3xl text-2xl">My-Course</h1>
+        <h1 className="text-2xl font-bold lg:text-3xl">My-Course</h1>
         <p className="text-muted-foreground flex items-center gap-2">
           Here is the course you enrolled in{" "}
           <span className="text-primary">
@@ -40,9 +39,9 @@ export default async function MyCoursePage() {
           </span>
         </p>
       </div>
-      <div className="flex lg:justify-end justify-center px-4">
+      <div className="flex justify-center px-4 lg:justify-end">
         <Select>
-          <SelectTrigger className="max-w-3xs w-full rounded-none cursor-pointer">
+          <SelectTrigger className="w-full max-w-3xs cursor-pointer rounded-none">
             <SelectValue placeholder="Filter by Category" />
           </SelectTrigger>
           <SelectContent>
@@ -54,7 +53,7 @@ export default async function MyCoursePage() {
         </Select>
       </div>
 
-      <div className="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-8">
+      <div className="flex grid-cols-1 flex-col gap-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
         {courses.map((data) => (
           <MyCourseCard key={data.course.slug} course={data.course} />
         ))}

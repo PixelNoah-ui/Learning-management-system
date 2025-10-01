@@ -2,9 +2,9 @@ import { getMycourseDetail } from "@/app/api/getMycourseDetail";
 import { MyCourseContent } from "./MyCourseContent";
 
 interface MycourseParamms {
-  params: {
+  params: Promise<{
     courseId: string;
-  };
+  }>;
 }
 
 export default async function MYCoursePage({ params }: MycourseParamms) {
