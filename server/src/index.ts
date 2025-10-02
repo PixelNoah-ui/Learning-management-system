@@ -16,7 +16,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "https://learning-management-system-2-zumg.onrender.com",
+    origin: "http://localhost:3000",
   })
 );
 
