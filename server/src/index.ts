@@ -16,7 +16,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "https://learning-management-system-eight-kappa.vercel.app/",
   })
 );
 
