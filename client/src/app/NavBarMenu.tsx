@@ -45,53 +45,53 @@ export default function NavBarMenu({ session }: NavBarMenuProps) {
           </SheetTitle>
         </SheetHeader>
         <div className="flex flex-col items-start space-y-9">
-          <ul className="flex items-start w-full flex-col space-y-6">
+          <ul className="flex w-full flex-col items-start space-y-6">
             <Link href="/" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border px-6 py-3 transition w-full">
+              <li className="hover:bg-border w-full px-6 py-3 transition">
                 Home
               </li>
             </Link>
             <Link href="/courses" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border px-6 py-3 transition w-full">
+              <li className="hover:bg-border w-full px-6 py-3 transition">
                 Courses
               </li>
             </Link>
             <Link href="/mycourse" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border px-6 py-3 transition w-full">
+              <li className="hover:bg-border w-full px-6 py-3 transition">
                 My course
               </li>
             </Link>
             {session?.user?.role === "admin" && (
               <Link href="/admin" className="w-full" onClick={handleClose}>
-                <li className="hover:bg-border px-6 py-3 transition w-full">
+                <li className="hover:bg-border w-full px-6 py-3 transition">
                   Admin
                 </li>
               </Link>
             )}
             <Link href="/about" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border px-6 py-3 transition w-full">
+              <li className="hover:bg-border w-full px-6 py-3 transition">
                 About Us
               </li>
             </Link>
             <Link href="/contact" className="w-full" onClick={handleClose}>
-              <li className="hover:bg-border w-full px-6 py-3 transition ">
+              <li className="hover:bg-border w-full px-6 py-3 transition">
                 Contact Us
               </li>
             </Link>
           </ul>
           <div className="px-6 py-3">
             {session?.user ? (
-              <div
-                className="flex items-center gap-2   text-red-600 cursor-pointer transition-colors duration-200"
+              <Button
+                className="flex cursor-pointer items-center gap-2 text-red-600 transition-colors duration-200"
                 onClick={() => handleLogout}
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="h-4 w-4" />
                 <span className="font-medium">Logout</span>
-              </div>
+              </Button>
             ) : (
               <Button
                 asChild
-                className="px-4 rounded-full bg-primary text-background"
+                className="bg-primary text-background rounded-full px-4"
               >
                 <Link href="/signup">Signup</Link>
               </Button>
