@@ -16,7 +16,11 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "https://learning-management-system-taro.onrender.com",
+    origin: [
+      "https://learning-management-system-eight-kappa.vercel.app", // your frontend
+      "https://learning-management-system-taro.onrender.com", // your backend (if you need testing from here)
+    ],
+    credentials: true, // if you use cookies/auth
   })
 );
 
