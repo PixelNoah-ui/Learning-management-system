@@ -1,7 +1,7 @@
 # 📚 NextGen LMS — Modern Learning Management System
 
 <p align="center">
-  <img src="./screenshots/courses.png" alt="NextGen LMS Banner" width="100%" />
+  <img src="./client/public/screenshots/courses.png" alt="NextGen LMS Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -65,11 +65,11 @@
 
 | 🏠 Home Page                | 📚 Courses                     | 💳 Checkout                     |
 | --------------------------- | ------------------------------ | ------------------------------- |
-| ![](./screenshots/home.png) | ![](./screenshots/courses.png) | ![](./screenshots/payment.png) |
+| ![](./client/public/screenshots/home.png) | ![](./screenshots/courses.png) | ![](./client/public/screenshots/payment.png) |
 
 | 📺 Course Player              | 👤 Dashboard                     | 🔑 Login                     |
 | ----------------------------- | -------------------------------- | ---------------------------- |
-| ![](./screenshots/player.png) | ![](./screenshots/dashboard.png) | ![](./screenshots/login.png) |
+| ![](./client/public/screenshots/player.png) | ![](./client/public/screenshots/dashboard.png) | ![](./client/public/screenshots/login.png) |
 
 ---
 
