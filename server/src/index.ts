@@ -16,7 +16,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "https://learning-management-system-eight-kappa.vercel.app/",
+    origin: "https://learning-management-system-taro.onrender.com",
   })
 );
 
