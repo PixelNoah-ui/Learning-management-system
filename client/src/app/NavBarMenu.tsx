@@ -83,7 +83,7 @@ export default function NavBarMenu({ session }: NavBarMenuProps) {
             {session?.user ? (
               <Button
                 className="flex cursor-pointer items-center gap-2 text-red-600 transition-colors duration-200"
-                onClick={() => handleLogout}
+                onClick={handleLogout}
                 variant="link"
               >
                 <LogOut className="h-4 w-4" />
