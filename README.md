@@ -32,7 +32,7 @@
 * **Backend:** [Node.js + Express](https://expressjs.com/)
 * **Database:** [MongoDB Atlas](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
 * **UI/Styling:** [Tailwind CSS](https://tailwindcss.com/) + [ShadCN/UI](https://ui.shadcn.com/)
-* **Payments:** [Stripe](https://stripe.com/) / [Chapa](https://chapa.co/)
+* **Payments:** [Chapa](https://chapa.com/) / [Chapa](https://chapa.co/)
 * **Deployment:** Vercel + Render
 
 ---
